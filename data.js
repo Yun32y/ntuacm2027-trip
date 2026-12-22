@@ -202,12 +202,11 @@ window.TRIP = {
       { t: "晚上", cat: "market", name: "Wua Lai 週六夜市", area: "古城南邊", q: "Wualai Walking Street", note: "從按摩店走過去約 5 分鐘" }
     ]},
     { date: "2027-01-17", title: "睡到飽日，自由安排", stay: "Ma Vieng Chiang Mai", wx: "cnx", plans: true, items: [
-      { t: "10:00", cat: "market", name: "A 方案：Chamchaa 雨樹市集 → Meena 午餐", area: "東郊", q: "Chamchaa Market", maps: [["Chamchaa 市集", "Chamchaa Market"], ["Meena", "Meena Rice Based Cuisine"]], note: "車程約 30 分鐘。市集週末約 09:00–14:30。" },
-      { t: "12:00", cat: "market", name: "B 方案：睡到中午 → 真心市集 → Neng 脆皮豬肉飯", area: "古城北邊", q: "Jing Jai Market", maps: [["真心市集", "Jing Jai Market"], ["Neng 脆皮豬肉飯", "Neng Earthen Jar Roast Pork"]], note: "先逛市集再吃，週末攤位 15:00 收。" },
-      { t: "13:30", cat: "shop", name: "瓦洛洛市場買伴手禮、藤編一條街", area: "古城東邊", q: "Warorot Market", maps: [["瓦洛洛市場", "Warorot Market"], ["藤編一條街", "Chang Moi Rattan Street"]], note: "兩個地方走路就到，逛完再往塔佩門走。" },
-      { t: "15:00", cat: "temple", name: "塔佩門、柴迪隆寺 Wat Chedi Luang", area: "古城內", q: "Wat Chedi Luang", maps: [["塔佩門", "Tha Phae Gate"], ["柴迪隆寺", "Wat Chedi Luang"]], note: "外國人門票約 50 泰銖。" },
-      { t: "17:00", cat: "food", name: "會合晚餐：Ekachan 或 HIDELAND 燒烤", area: "古城東邊", q: "Ekachan The Wisdom of Ethnic Thai Cuisine", maps: [["Ekachan", "Ekachan The Wisdom of Ethnic Thai Cuisine"], ["HIDELAND", "Hideland Chiang Mai"]], note: "Ekachan 建議先預約" },
-      { t: "19:00", cat: "market", name: "週日夜市（塔佩門）＋Roti Pa Dae", area: "古城東邊", q: "Sunday Walking Street Chiang Mai", maps: [["週日夜市", "Sunday Walking Street Chiang Mai"], ["Roti Pa Dae", "Roti Pa Dae"]] },
+      { t: "10:00", cat: "market", name: "A 方案：Meena 早午餐 → 雨樹市集", area: "東郊", q: "Meena Rice Based Cuisine", maps: [["Meena", "Meena Rice Based Cuisine"], ["Chamchaa 雨樹市集", "Chamchaa Market"]], note: "車程約 30 分鐘。雨樹市集只有週末，約 09:00–14:30。" },
+      { t: "12:00", cat: "market", name: "B 方案：睡到中午 → 脆皮豬肉飯 → 真心市集", area: "古城北邊", q: "Neng Earthen Jar Roast Pork", maps: [["Neng 脆皮豬肉飯", "Neng Earthen Jar Roast Pork"], ["真心市集", "Jing Jai Market"]], note: "真心市集週末攤位大約下午就收，吃完早點過去。" },
+      { t: "15:00", cat: "shop", name: "瓦洛洛市場買伴手禮、藤編一條街", area: "古城東邊", q: "Warorot Market", maps: [["瓦洛洛市場", "Warorot Market"], ["藤編一條街", "Chang Moi Rattan Street"]], note: "兩個地方走路就到，逛完再往塔佩門走。" },
+      { t: "17:00", cat: "temple", name: "塔佩門、柴迪隆寺 Wat Chedi Luang", area: "古城內", q: "Wat Chedi Luang", maps: [["塔佩門", "Tha Phae Gate"], ["柴迪隆寺", "Wat Chedi Luang"]], note: "外國人門票約 50 泰銖。" },
+      { t: "18:00", cat: "market", name: "週日夜市或其他餐廳", area: "古城東邊", q: "Sunday Walking Street Chiang Mai", maps: [["週日夜市", "Sunday Walking Street Chiang Mai"], ["Ekachan", "Ekachan The Wisdom of Ethnic Thai Cuisine"], ["HIDELAND 燒烤", "Hideland Chiang Mai"], ["Roti Pa Dae", "Roti Pa Dae"]], note: "週日夜市從塔佩門開始，邊走邊吃。想坐下來吃：Ekachan（米其林推薦泰菜，建議先預約）或 HIDELAND 屋頂燒烤。甜點可以加 Roti Pa Dae 煎餅。" },
       { t: "22:30", cat: "move", name: "Vina、Puc 出發去機場", note: "FD242 是 1/18 01:40 起飛。住宿可以免費送機一次。", only: ["vina", "puc"] }
     ]},
     { date: "2027-01-18", title: "市區閒晃", stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
@@ -227,18 +226,13 @@ window.TRIP = {
       { t: "傍晚", cat: "temple", name: "古城散步：塔佩門、柴迪隆寺，晚餐 Baan Landai", area: "古城內", q: "Baan Landai Fine Thai Cuisine", maps: [["塔佩門", "Tha Phae Gate"], ["柴迪隆寺", "Wat Chedi Luang"], ["Baan Landai", "Baan Landai Fine Thai Cuisine"]], note: "柴迪隆寺 1/17 和 1/19 選一天進去就好。", only: ["kana", "ella"] }
     ]},
     { date: "2027-01-20", title: "自由安排", stay: "Home Chiangmai Hotel", wx: "cnx", items: [
-      { t: "上午", cat: "cafe", name: "So good coffee／Khao Soi Maesai 早午餐", area: "古城北邊", q: "Khao Soi Maesai", maps: [["So good coffee", "So good coffee & smoothie"], ["Khao Soi Maesai", "Khao Soi Maesai"]], note: "週三 Huen Muan Jai、Aoyjai 都休息。" },
-      { t: "中午", cat: "food", name: "Kaprao Nueanuea Chang Moi 打拋豬", area: "古城東邊", q: "Kaprao Nueanuea Chang Moi", note: "可以順路逛藤編街、瓦洛洛市場。" },
-      { t: "下午", cat: "massage", name: "古城咖啡＋Sense Garden 按摩", area: "古城內", q: "Sense Garden Massage Chiang Mai" },
-      { t: "17:00", cat: "food", name: "Baan Landai（1/19 沒吃的話）", area: "古城內", q: "Baan Landai Fine Thai Cuisine", note: "建議先訂位" }
     ]},
     { date: "2027-01-21", title: "自由安排", stay: "Eleven Pillar Site", wx: "cnx", items: [
-      { t: "上午", cat: "cafe", name: "換住 Eleven Pillar Site，Pegasus 咖啡", area: "古城內", q: "Pegasus Cafe Roastery Chiang Mai", maps: [["Eleven Pillar Site", "Eleven Pillar Site Chiangmai"], ["Pegasus 咖啡", "Pegasus Cafe Roastery Chiang Mai"]] },
-      { t: "11:30", cat: "food", name: "Aoyjai Kitchen", area: "古城內", q: "Aoyjai Kitchen Chiang Mai", maps: [["Aoyjai Kitchen", "https://maps.app.goo.gl/Pyw5YionMp3t6NaK9"]], note: "爆排打拋飯，11:30 一開門就去，要拿號碼牌。小辣也很辣，怕辣直接點不辣。" },
-      { t: "下午", cat: "temple", name: "藝術村補逛＋悟孟寺", area: "清大西邊", q: "Wat Umong", maps: [["藝術村", "Baan Kang Wat"], ["悟孟寺", "Wat Umong"]] },
-      { t: "傍晚", cat: "massage", name: "Ziri Massage and Spa", area: "古城內", q: "Ziri Massage and Spa Chiang Mai" }
+      { t: "11:00", cat: "stay", name: "Home Chiangmai Hotel 退房", note: "退房 12:00 前，行李可以先請飯店寄放。" },
+      { t: "14:00", cat: "stay", name: "換住 Eleven Pillar Site", area: "古城內", q: "Eleven Pillar Site Chiangmai", note: "入住 14:00–18:00，晚到要先跟飯店說。" }
     ]},
     { date: "2027-01-22", title: "回家", stay: "", wx: "cnx", items: [
+      { t: "07:30", cat: "cafe", name: "早餐：200 Vigie Sist Cafe", area: "古城內", q: "Vigie Sist Cafe", note: "07:30 開門，和 Eleven Pillar Site 都在古城東北邊，走路可以到。可頌、鬆餅、紅蘿蔔蛋糕都好評。吃完回去拿行李。" },
       { t: "08:30", cat: "move", name: "退房出發去機場", note: "前一晚先整理好行李。" }
     ]}
   ],
@@ -263,6 +257,7 @@ window.TRIP = {
     ["古城東邊／昌孟／河邊", "Kung Yim Shop", "美食", "Ratchawong Rd"],
     ["古城東邊／昌孟／河邊", "Kaprao Nueanuea Chang Moi", "美食", "約 20:00 打烊"],
     ["古城東邊／昌孟／河邊", "HIDELAND.cnx", "美食", "燒烤"],
+    ["古城東邊／昌孟／河邊", "Warorot Market", "市集", "瓦洛洛市場，果乾、伴手禮"],
     ["古城東邊／昌孟／河邊", "Chang Moi 藤編街", "購物", "lee heng furniture、หวายน้ำผึ้ง"],
     ["古城東邊／昌孟／河邊", "Ekachan The Wisdom of Ethnic Thai Cuisine", "美食", "建議先預約"],
     ["古城東邊／昌孟／河邊", "Coconut Massage Chiang Mai", "按摩", "Kamphaeng Din Rd"],
@@ -301,7 +296,8 @@ window.TRIP = {
     ["尼曼區", "KaPaO Thai Kaprao Stir-fried", "美食", "Nimman Soi 17，不是昌孟那間"],
     ["尼曼區", "Tong Tem Toh", "美食", "泰北菜"],
     ["尼曼區", "Muse Forestias Massage and Spa", "按摩", "Nimman Soi 9"],
-    ["尼曼區", "100 Baht Shop Nimman", "購物", "也可以換錢"],
+    ["尼曼區", "100 Baht Shop Nimman", "購物", "美妝，也可以換錢"],
+    ["尼曼區", "Tangerine6391（Fah Thai 泰發）", "購物", "客製草編鞋／涼鞋", null, "https://maps.app.goo.gl/EXzru1r5JkhAeXXy8"],
     ["尼曼區", "Yoga With Ping", "瑜伽", "Siri Mangkalajarn Rd"],
     ["尼曼區", "Annie Bliss Yoga", "瑜伽", "Siri Mangkalajarn Rd"],
     ["清大／素帖西邊", "Baan Kang Wat", "景點", "藝術村 10:00–18:00", [1]],

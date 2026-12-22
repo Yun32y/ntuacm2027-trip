@@ -1,14 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#f7f1df"/>
-  <rect y="372" width="512" height="140" fill="#dfe9d3"/>
-  <g transform="translate(36 40) scale(2)" stroke="#2b2522" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44 74 C42 44 76 30 112 33 C140 36 156 52 154 76 C153 98 142 110 122 111 L64 111 C50 109 45 94 44 74 Z" fill="#c9d1e6"/>
-    <path d="M56 104 L56 132 L72 132 L72 108 M98 110 L98 132 L114 132 L114 108 M128 104 L128 132 L144 132 L144 104" fill="#c9d1e6"/>
-    <path d="M44 70 C33 73 30 84 35 92" fill="none"/>
-    <path d="M150 40 C170 30 192 42 192 64 C192 74 188 80 186 84 C192 98 198 112 190 122 C184 128 176 124 180 116" fill="#c9d1e6"/>
-    <path d="M150 42 C132 44 128 80 146 90 C158 88 162 58 150 42 Z" fill="#b8c2dc"/>
-    <path d="M84 35 C96 31 114 31 126 36 L122 72 C108 77 96 77 86 72 Z" fill="#4a7254"/>
-    <circle cx="172" cy="58" r="3.5" fill="#2b2522" stroke="none"/>
+  <defs>
+    <filter id="h"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <clipPath id="c"><path d="M0 318 C90 304 180 324 270 312 C360 300 440 318 512 306 V512 H0Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#b9c8ce"/>
+  <path d="M0 250 C80 222 140 232 210 214 C280 196 340 222 410 204 C450 194 485 202 512 200 V330 H0Z" fill="#a3b6bd"/>
+  <text x="256" y="150" text-anchor="middle" font-family="'Chiron GoRound TC', sans-serif" font-weight="700" font-size="128" letter-spacing="14" fill="#fbf8f2">清邁</text>
+  <path d="M0 318 C90 304 180 324 270 312 C360 300 440 318 512 306 V512 H0Z" fill="#f2d7dc"/>
+  <g clip-path="url(#c)" filter="url(#h)" fill="none" stroke="#6e3b2a" stroke-width="2.6" opacity=".7">
+    <path d="M0 370 C140 358 280 378 512 360 M0 420 C140 408 280 428 512 410 M0 474 C140 462 280 482 512 464"/>
+    <path d="M-45 318 L-171 520 M16 318 L-85 520 M77 318 L2 520 M137 318 L88 520 M198 318 L175 520 M259 318 L261 520 M320 318 L347 520 M381 318 L434 520 M441 318 L520 520 M502 318 L607 520 M563 318 L693 520"/>
   </g>
-  <text x="256" y="470" text-anchor="middle" font-family="Songti TC, serif" font-weight="700" font-size="92" letter-spacing="20" fill="#375a41">清邁</text>
+  <g transform="translate(34 -300) scale(4)">
+    <path d="M14 178 C12 160 26 150 46 150 C60 150 70 154 75 160 C76 148 88 147 93 155 C96 160 95 168 92 171 C95 178 96 184 100 186 L92 180 L81 175 V194 H74 V181 H67 V194 H60 V181 Q52 185 43 183 V194 H36 V183 Q32 186 27 182 V194 H20 V175 Z" fill="#fbf8f2" transform="translate(.8 .6)"/>
+    <path d="M38 151 Q48 147 60 152 L58 166 Q48 168 40 165 Z" fill="#a8442f" transform="translate(.6 .5)"/>
+    <g filter="url(#h)" fill="none" stroke="#3f312b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 178 C12 160 26 150 46 150 C60 150 70 154 75 160 M72 158 C76 148 88 147 93 155 C96 160 95 168 92 171 C95 178 96 184 100 186 C102 186 103 184 101 182 M78 156 C71 160 71 170 79 172 C85 170 85 160 81 156 M20 175 V194 H27 V182 M36 183 V194 H43 V183 M60 181 V194 H67 V181 M74 172 V194 H81 V175 M27 182 Q32 186 36 183 M43 183 Q52 185 60 181 M14 166 q-6 4 -4 10 M90 170 q3 2 6 0"/>
+      <path d="M38 151 Q48 147 60 152 L58 166 Q48 168 40 165 Z"/>
+    </g>
+    <circle cx="87" cy="160" r="1.3" fill="#3f312b"/>
+    <g fill="#e8c36a"><circle cx="45" cy="156" r="1.4"/><circle cx="53" cy="158" r="1.4"/><circle cx="49" cy="162" r="1.4"/></g>
+  </g>
 </svg>

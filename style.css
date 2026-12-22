@@ -111,7 +111,7 @@ h2:first-child { margin-top: 4px; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
 .chips button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: .88rem; min-height: 36px; }
 .chips.wrap { flex-wrap: wrap; overflow: visible; }
-select.fsel { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; background: var(--paper); color: var(--ink); }
+select.fsel { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; background: var(--paper); color: var(--ink); }
 .chips button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
 .place { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .place:last-child { border-bottom: 0; }
@@ -137,8 +137,8 @@ select.fsel { flex: 1; min-height: 44px; border: 1px solid var(--line); border-r
 .bar i { display: block; height: 100%; background: var(--accent); }
 .addrow { display: flex; gap: 8px; margin-top: 8px; }
 .addrow input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; background: var(--paper); }
-.addrow > .btn { flex: none; white-space: nowrap; }
-.phrase { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+.addrow > .btn, .addrow > label.btn { flex: none; white-space: nowrap; }
+.phrase { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
 .phrase .th { font-size: 1.15rem; }
 .phrase .ro { font-family: var(--mono); font-size: .8rem; color: var(--accent-dk); }
 .big-th { font-size: 2.6rem; line-height: 1.4; text-align: center; margin: 20px 0; }
@@ -258,3 +258,16 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .hid summary { cursor: pointer; }
 /* 指南店家特色 */
 .place .feat { display: block; font-size: .88rem; line-height: 1.5; margin: 2px 0 3px; color: var(--ink); }
+/* 泰文語音 */
+.phrase .say { flex: none; margin-left: 8px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 1rem; cursor: pointer; }
+/* 回到頂端 */
+.totop { position: fixed; right: 16px; bottom: calc(var(--tab-h) + var(--safe-b) + 14px); z-index: 25; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--sky); display: grid; place-items: center; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.totop.on { opacity: 1; pointer-events: auto; transform: none; }
+.totop svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 900px) { .totop { bottom: 24px; right: 24px; } }
+.gift input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+.gift img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; cursor: zoom-in; }
+.gift.done .info, .gift.done img { opacity: .5; }
+.gift.done .info b { text-decoration: line-through; }
+@media (max-width: 559px) { .quick button:last-child:nth-child(odd) { grid-column: span 2; } }
+.gift .gnote { display: block; font-size: .85rem; margin-top: 2px; }

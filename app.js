@@ -43,6 +43,7 @@
     receipt: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M6 3 H18 V21 L15 19.4 L12 21 L9 19.4 L6 21Z" transform="translate(1.2 1)"/><path class="hl" d="M6 3 H18 V21 L15 19.4 L12 21 L9 19.4 L6 21 Z M9 8 H15 M9 11.5 H15 M9 15 H13"/></svg>`,
     bubble: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M4 6 H20 V15 H11 L7 19 V15 H4Z" transform="translate(1.2 1)"/><path class="hl" d="M4 5.8 H20 V15.2 H11 L7 19 V15.2 H4 Z M8.5 10.5 h.1 M12 10.5 h.1 M15.5 10.5 h.1"/></svg>`,
     sos: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M12 4 A8 8 0 1 1 11.9 4Z" transform="translate(1.2 1)"/><path class="hl" d="M12 3.8 A8.2 8.2 0 1 1 11.9 3.8 Z M12 8 A4 4 0 1 1 11.9 8 Z M6.3 6.3 L9.2 9.2 M17.7 6.3 L14.8 9.2 M6.3 17.7 L9.2 14.8 M17.7 17.7 L14.8 14.8"/></svg>`,
+    gift: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M5 10 H19 V20 H5Z" transform="translate(1.2 1)"/><path class="hl" d="M4.5 7.6 H19.5 V10.6 H4.5 Z M5.5 10.6 V20 H18.5 V10.6 M12 7.6 V20 M12 7.6 Q8.2 3.2 6.8 5.3 Q5.9 7.2 12 7.6 Q15.8 3.2 17.2 5.3 Q18.1 7.2 12 7.6"/></svg>`,
   };
   // 首頁插畫：清邁早市的一張桌子（灰藍天空、素帖山和塔、山上的溜索、塔佩門、紅色雙條車（會從中間開到右邊）、蘭納天燈、雞蛋花；粉紅格子桌布上放椰子、咖哩麵 Khao Soi、泰式奶茶）。
   // 參考 NUMA：平塗的深色塊（可可棕、磚紅）壓在淡灰藍、淡粉上，再加白線和深棕線
@@ -773,17 +774,60 @@
     const p = person(), n = nowCnx();
     // 頁首小卡：點了直接跳到那一段
     let html = `<div class="quick" style="margin-bottom:8px">` + [
-      ["prep", "check", "行前準備", "TDAC、換錢、網路"], ["lug", "more", "行李清單", "出發前打包"], ["hotels", "bed", "飯店住宿", "地址、入住憑證"],
+      ["prep", "check", "行前準備", "TDAC、換錢、網路"], ["lug", "more", "行李清單", "出發前打包"], ["gift", "gift", "伴手禮", "想買的記下來"], ["hotels", "bed", "飯店住宿", "地址、入住憑證"],
       ["tax", "receipt", "退稅流程", "機場怎麼辦"], ["phr", "bubble", "泰文常用語", "點開放大給店家看"], ["emg", "sos", "緊急資訊", "1155 觀光警察"]
     ].map(([a, i, b, t]) => `<button data-go="more" data-anchor="${a}">${HAND[i]}<b>${b}</b><span>${t}</span></button>`).join("") + `</div>`;
     html += checklist("prepDone", "行前準備", T.prep, "prepExtra");
     html += checklist("lugDone", "行李清單", T.luggage, "lugExtra");
+    html += giftHtml();
     html += hotelsHtml(p);
     html += `<h2 id="tax">退稅流程</h2><div class="card">${taxHtml()}</div>`;
-    html += `<h2 id="phr">泰文常用語</h2><div class="card"><p class="muted" style="margin-top:0">點一下放大，直接給店家看。</p>` + T.phrases.map((ph, i) => `<div class="phrase" data-ph="${i}"><div><b>${esc(ph[0])}</b><div class="th">${esc(ph[1])}</div></div><div class="ro">${esc(ph[2])}</div></div>`).join("") + `</div>`;
+    html += `<h2 id="phr">泰文常用語</h2><div class="card"><p class="muted" style="margin-top:0">點一下放大，直接給店家看。</p>` + T.phrases.map((ph, i) => `<div class="phrase" data-ph="${i}"><div><b>${esc(ph[0])}</b><div class="th">${esc(ph[1])}</div></div><div class="ro">${esc(ph[2])}</div><button class="say" data-say="${esc(thaiSay(ph[1])[0][1])}" aria-label="播放">${SPK}</button></div>`).join("") + `</div>`;
     html += `<h2 id="emg">緊急資訊</h2><div class="card">` + T.emergency.map(e => `<div class="place"><div class="info"><b>${esc(e[0])}</b><span style="font-family:var(--mono)">${esc(e[1])}</span>${e[3] ? `<br><span class="muted">${esc(e[3])}</span>` : ""}</div><a class="go" href="tel:${esc(e[2])}">撥打</a></div>`).join("") + `</div>`;
     html += `<div class="card"><b>🛂 護照遺失</b><ol style="margin:8px 0 0;padding-left:1.3em">${T.passportLost.map(x => `<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol></div>`;
     $("#v-more").innerHTML = html;
+    giftThumbs();
+  }
+  // 伴手禮清單：只存在自己手機（localStorage），圖片縮小後放 IndexedDB
+  let giftPic = null;
+  function giftHtml() {
+    const list = store.get("gifts", []), cnt = list.filter(x => x.done).length;
+    const shops = guideAll().slice().sort((a, b) => (/購物|市集/.test(b[2]) ? 1 : 0) - (/購物|市集/.test(a[2]) ? 1 : 0));
+    const row = x => { const g = x.shop && guideAll().find(z => z[1] === x.shop);
+      return `<div class="place gift ${x.done ? "done" : ""}"><input type="checkbox" data-gdone="${esc(x.id)}" ${x.done ? "checked" : ""} aria-label="買了">
+        ${x.img ? `<img data-gimg="${esc(x.id)}" alt="">` : ""}<div class="info"><b>${esc(x.name)}</b>${x.shop ? `<span class="muted">${esc(x.shop)}</span>` : ""}${x.note ? `<span class="gnote">${esc(x.note)}</span>` : ""}</div>
+        ${x.shop ? `<a class="go" href="${esc((g && g[5]) || mapUrl(x.shop))}" target="_blank" rel="noopener">地圖</a>` : ""}<button class="heart" data-gdel="${esc(x.id)}" aria-label="刪除" style="color:var(--soft)">✕</button></div>`; };
+    // 清單是空的時候放一筆範例
+    const ex = `<div class="place gift"><img src="gift-example.jpg" data-gex alt=""><div class="info"><b>三角椰子軟糖</b><span class="tag" style="margin:0">範例</span> <span class="muted">瓦洛洛市場</span>
+        <span class="gnote">招牌有個哈哈笑三角椰子軟糖這款最推薦，椰香味濃，口感煙韌不會過甜，在清邁山甘烹設有廠房，有原味、榴蓮味、草莓味等～</span></div>
+        <a class="go" href="${esc(mapUrl("Warorot Market"))}" target="_blank" rel="noopener">地圖</a></div>`;
+    return `<h2 id="gift">伴手禮</h2><div class="card">${list.length ? "" : ex}${list.length ? `<div class="muted">買了 ${cnt}/${list.length}</div><div class="bar"><i style="width:${cnt / list.length * 100}%"></i></div>` : ""}${list.map(row).join("")}
+      <div class="addrow"><input id="gName" maxlength="60" placeholder="想買什麼"></div>
+      <div class="addrow"><select id="gShop" class="fsel"><option value="">店家（可以不選）</option>${shops.map(g => `<option>${esc(g[1])}</option>`).join("")}</select>
+      <label class="btn ghost ${giftPic ? "filled" : ""}">📷 ${giftPic ? "已選圖片" : "圖片"}<input type="file" accept="image/*" id="gPic" hidden></label></div>
+      <div class="addrow"><input id="gNote" maxlength="200" placeholder="備註"></div>
+      <button class="btn" id="gAdd" style="width:100%;margin-top:8px">加入</button></div>`;
+  }
+  function giftThumbs() {
+    document.querySelectorAll("[data-gimg]").forEach(im => fileDb("get", "g-" + im.dataset.gimg).then(f => { if (f) im.src = URL.createObjectURL(f); }, () => {}));
+  }
+  // 照片縮到長邊 1000px，避免手機空間被塞滿
+  function shrinkPic(file) {
+    return new Promise(ok => {
+      const im = new Image(), u = URL.createObjectURL(file);
+      im.onload = () => { const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); c.toBlob(b => ok(b || file), "image/jpeg", .82); };
+      im.onerror = () => { URL.revokeObjectURL(u); ok(file); };
+      im.src = u;
+    });
+  }
+  async function addGift() {
+    const name = $("#gName").value.trim(); if (!name) return $("#gName").focus();
+    const x = { id: uid(), name, shop: $("#gShop").value, note: $("#gNote").value.trim(), img: false };
+    if (giftPic) { try { await fileDb("put", "g-" + x.id, giftPic); x.img = true; } catch { alert("圖片存不進去，先只存文字"); } }
+    giftPic = null; store.set("gifts", [...store.get("gifts", []), x]);
+    renderMore(); $("#gift").scrollIntoView();
   }
   // 上傳檔案的按鈕（電子機票、入住憑證共用）：沒檔案顯示上傳，有檔案變淺灰可以打開或刪掉
   function fileBtn(key, label) {
@@ -851,6 +895,23 @@
   }
 
 
+  // 泰文語音：用手機內建的泰文朗讀；有「ค่ะ／ครับ」的分女生、男生兩種說法
+  const SPK = `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H8 L13 5 V19 L8 14.5 H4 Z M16.5 9 Q18.5 12 16.5 15 M19 6.5 Q23 12 19 17.5"/></svg>`;
+  function thaiSay(th) {
+    const m = th.match(/^(.*)ค่ะ／ครับ(.*)$/);
+    return m ? [["女生說", m[1] + "ค่ะ" + m[2]], ["男生說", m[1] + "ครับ" + m[2]]] : [["播放", th.replace(/／/g, " ")]];
+  }
+  function speakThai(text) {
+    const S = window.speechSynthesis;
+    if (!S) return alert("這個瀏覽器不能播放語音");
+    const v = S.getVoices().find(x => /^th/i.test(x.lang));
+    if (!v && S.getVoices().length) return alert("這支手機沒有泰文語音。iPhone：設定 → 輔助使用 → 朗讀內容 → 聲音 → 泰文，下載一個聲音。Android：設定 → 文字轉語音，安裝泰文。");
+    S.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "th-TH"; u.rate = 0.8; if (v) u.voice = v;
+    S.speak(u);
+  }
+
   // ---------- 下方滑出 ----------
   function openSheet(html) { $("#sheetBody").onclick = null; $("#sheetBody").innerHTML = html; $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); }
   function closeSheet() { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); }
@@ -887,8 +948,10 @@
       if (g) askDay({ name: g[1], note: g[3] || "", url: okUrl(g[5]) || "", q: g[5] ? "" : g[1] });
       return;
     }
+    const sy = t.closest("[data-say]"); if (sy) return speakThai(sy.dataset.say);
     const ph = t.closest("[data-ph]");
-    if (ph) { const x = T.phrases[+ph.dataset.ph]; return openSheet(`<div class="muted" style="text-align:center">${esc(x[0])}</div><div class="big-th">${esc(x[1])}</div><div class="ro" style="text-align:center;font-family:var(--mono)">${esc(x[2])}</div>${x[3] ? `<p class="muted" style="text-align:center">${esc(x[3])}</p>` : ""}`); }
+    if (ph) { const x = T.phrases[+ph.dataset.ph]; return openSheet(`<div class="muted" style="text-align:center">${esc(x[0])}</div><div class="big-th">${esc(x[1])}</div><div class="ro" style="text-align:center;font-family:var(--mono)">${esc(x[2])}</div>${x[3] ? `<p class="muted" style="text-align:center">${esc(x[3])}</p>` : ""}
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">${thaiSay(x[1]).map(([l, t]) => `<button class="btn ghost" data-say="${esc(t)}">${SPK} ${l}</button>`).join("")}</div>`); }
     const tp = t.closest("[data-tixpush]");
     if (tp) {
       const k = tp.dataset.tixpush;
@@ -906,7 +969,7 @@
     if (td) { if (confirm(shared(td.dataset.tixdel) && ticketMates().length ? "刪掉這個檔案？一起買票的人也會看不到" : "刪掉這個檔案？")) { const k = td.dataset.tixdel; fileDb("delete", k); const x = store.get("tix", {}); delete x[k]; store.set("tix", x); if (shared(k)) pushOp({ type: "ticketDelFile", leg: k }); afterFile(k); } return; }
     if (t.id === "menuBtn") return openSheet(`<div class="toc">` + [
       ["home", "", "home", "首頁"], ["days", "", "days", "每日行程"], ["more", "hotels", "bed", "飯店住宿"], ["guide", "", "guide", "自由活動指南"],
-      ["money", "acct", "money", "記帳"], ["more", "prep", "check", "行前準備"], ["more", "lug", "more", "行李清單"], ["more", "tax", "receipt", "退稅流程"], ["more", "phr", "bubble", "泰文常用語"], ["more", "emg", "sos", "緊急資訊"]
+      ["money", "acct", "money", "記帳"], ["more", "prep", "check", "行前準備"], ["more", "lug", "more", "行李清單"], ["more", "gift", "gift", "伴手禮"], ["more", "tax", "receipt", "退稅流程"], ["more", "phr", "bubble", "泰文常用語"], ["more", "emg", "sos", "緊急資訊"]
     ].map(([v, a, i, l]) => `<button data-toc="${v}" data-anchor="${a}">${HAND[i]}${l}</button>`).join("") + `</div>`);
     const tc = t.closest("[data-toc]"); if (tc) { closeSheet(); return go(tc.dataset.toc, tc.dataset.anchor || null); }
     const hd = t.closest("[data-hide]"), uh = t.closest("[data-unhide]");
@@ -922,6 +985,10 @@
     const dv = t.closest("[data-driver]"); if (dv) return driverSheet(T.hotels[+dv.dataset.driver]);
     const cp = t.closest("[data-copy]");
     if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => { cp.textContent = "已複製 ✓"; }, () => {}); return; }
+    if (t.id === "gAdd") return addGift();
+    const gi = t.closest("[data-gimg], [data-gex]"); if (gi) return openSheet(`<img src="${gi.src}" style="width:100%;border-radius:12px">`);
+    const gd = t.closest("[data-gdel]");
+    if (gd) { if (confirm("刪掉這一項？")) { const k = gd.dataset.gdel; fileDb("delete", "g-" + k).catch(() => {}); store.set("gifts", store.get("gifts", []).filter(x => x.id !== k)); const y = window.scrollY; renderMore(); window.scrollTo(0, y); } return; }
     const a = t.closest("[data-add]");
     if (a) { const inp = $("#add-" + a.dataset.add); const v = inp.value.trim(); if (v) { store.set(a.dataset.extra, [...store.get(a.dataset.extra, []), v]); renderMore(); $("#" + (a.dataset.add === "prepDone" ? "prep" : "lug")).scrollIntoView(); } }
     if (t.id === "meChip" && !person()) showPicker();
@@ -947,6 +1014,9 @@
     }
     const c = e.target.closest("[data-ck]");
     if (c) { const done = store.get(c.dataset.ck, {}); done[c.dataset.k] = c.checked; store.set(c.dataset.ck, done); const y = window.scrollY; renderMore(); window.scrollTo(0, y); }
+    const gk = e.target.closest("[data-gdone]");
+    if (gk) { store.set("gifts", store.get("gifts", []).map(x => x.id === gk.dataset.gdone ? { ...x, done: gk.checked } : x)); const y = window.scrollY; renderMore(); window.scrollTo(0, y); }
+    if (e.target.id === "gPic" && e.target.files[0]) { const nm = $("#gName").value, sh = $("#gShop").value, nt = $("#gNote").value; shrinkPic(e.target.files[0]).then(b => { giftPic = b; const y = window.scrollY; renderMore(); $("#gName").value = nm; $("#gShop").value = sh; $("#gNote").value = nt; window.scrollTo(0, y); }); }
     if (e.target.id === "preview") { store.set("preview", e.target.value); selDay = null; gState.day = null; renderMore(); }
   });
 
@@ -994,5 +1064,9 @@
   window.addEventListener("online", sync);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
   setInterval(() => { if (!document.hidden && (cur === "money" || cur === "guide")) sync(); }, 30000);
+  // 回到頂端：往下滑超過一個畫面才出現
+  const toTop = $("#toTop");
+  window.addEventListener("scroll", () => toTop.classList.toggle("on", window.scrollY > window.innerHeight * 0.8), { passive: true });
+  toTop.onclick = () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");
 })();
