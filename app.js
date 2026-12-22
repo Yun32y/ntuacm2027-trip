@@ -221,13 +221,7 @@
     html += checkinCard(p);
     const tdac = addDays(p.arr.date, -3);
     if (n.date <= p.arr.date) html += `<div class="card warn"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px"><b>TDAC 數位入境卡</b><a href="https://ianchen.life/tdac-thailand-arrival-card/" target="_blank" rel="noopener" style="font-size:.9rem;white-space:nowrap">填寫教學 ›</a></div>${md(tdac)}（${wk(tdac)}）起可以填，最晚抵達前填好。官網 <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener">tdac.immigration.go.th</a> 是免費的，要收費的都是假網站。${tdacStay(p)}</div>`;
-    html += `<h2>更多資訊</h2><div class="quick">
-      <button class="q5" data-go="more" data-anchor="hotels">${HAND.bed}<b>飯店住宿</b><span>地址、電話，叫 Grab 用</span></button>
-      <button class="q3" data-go="more" data-anchor="prep">${HAND.check}<b>行前準備</b><span>TDAC、換錢、網路</span></button>
-      <button class="q4" data-go="guide">${HAND.guide}<b>自由活動指南</b><span>依區域找吃找玩</span></button>
-      <button class="q2" data-go="more" data-anchor="tax">${HAND.receipt}<b>退稅流程</b><span>機場怎麼辦</span></button>
-      <button class="q2" data-go="more" data-anchor="phr">${HAND.bubble}<b>泰文常用語</b><span>點開放大給店家看</span></button>
-      <button class="q1" data-go="more" data-anchor="emg">${HAND.sos}<b>緊急資訊</b><span>1155 觀光警察</span></button></div>`;
+    html += `<h2>更多資訊</h2>` + moreCards();
     v.innerHTML = html;
     if (!n.real) v.insertAdjacentHTML("afterbegin", `<button class="card warn" data-preoff style="width:100%;text-align:left;font:inherit">預覽模式：${md(n.date)}（${wk(n.date)}）・點這裡關掉</button>`);
   }
@@ -427,7 +421,7 @@
     const dow = new Date(gState.day + "T00:00:00Z").getUTCDay();
     const list = all.filter(g => (gState.area === "全部" || g[0] === gState.area) && (gState.cat === "全部" || g[2] === gState.cat) && (!gState.fav || favs.includes(g[1])));
     const chip = (arr, key) => `<div class="chips">${arr.map(a => `<button data-g="${key}" data-val="${esc(a)}" class="${gState[key] === a ? "sel" : ""}">${esc(a)}</button>`).join("")}</div>`;
-    let html = `<h2>自由活動指南</h2><p class="muted">依區域找吃找玩。選日期之後，那天公休的店會變淡。</p>`;
+    let html = `<h2>自由活動指南</h2><p class="muted">P人也可以依區域找吃、找玩。選日期之後，那天公休的店會變淡。</p>`;
     html += `<div class="chips">${T.days.filter(d => presence(person(), d.date) === "in").map(d => `<button data-g="day" data-val="${d.date}" class="${gState.day === d.date ? "sel" : ""}">${md(d.date)} 週${wk(d.date)}</button>`).join("")}</div>`;
     html += chip(areas, "area") + chip(cats, "cat");
     html += `<div class="chips"><button data-g="fav" data-val="1" class="${gState.fav ? "sel" : ""}">♥ 只看我想去的</button></div>`;
@@ -770,17 +764,18 @@
     html += `<div class="addrow"><input id="add-${id}" placeholder="自己加一項"><button class="btn" data-add="${id}" data-extra="${extraKey}">加入</button></div></div>`;
     return html;
   }
+  // 「更多」的小卡：首頁「更多資訊」和更多頁上方共用，點了直接跳到那一段
+  const moreCards = () => `<div class="quick" style="margin-bottom:8px">` + [
+    ["hotels", "bed", "飯店住宿", "地址、入住憑證"], ["prep", "check", "行前準備", "TDAC、換錢、網路"], ["lug", "more", "行李清單", "出發前打包"], ["gift", "gift", "伴手禮", "想買的記下來"],
+    ["tax", "receipt", "退稅流程", "機場怎麼辦"], ["phr", "bubble", "泰文常用語", "點開放大給店家看"], ["emg", "sos", "緊急資訊", "1155 觀光警察"]
+  ].map(([a, i, b, t]) => `<button data-go="more" data-anchor="${a}">${HAND[i]}<b>${b}</b><span>${t}</span></button>`).join("") + `</div>`;
   function renderMore() {
     const p = person(), n = nowCnx();
-    // 頁首小卡：點了直接跳到那一段
-    let html = `<div class="quick" style="margin-bottom:8px">` + [
-      ["prep", "check", "行前準備", "TDAC、換錢、網路"], ["lug", "more", "行李清單", "出發前打包"], ["gift", "gift", "伴手禮", "想買的記下來"], ["hotels", "bed", "飯店住宿", "地址、入住憑證"],
-      ["tax", "receipt", "退稅流程", "機場怎麼辦"], ["phr", "bubble", "泰文常用語", "點開放大給店家看"], ["emg", "sos", "緊急資訊", "1155 觀光警察"]
-    ].map(([a, i, b, t]) => `<button data-go="more" data-anchor="${a}">${HAND[i]}<b>${b}</b><span>${t}</span></button>`).join("") + `</div>`;
+    let html = moreCards();
+    html += hotelsHtml(p);
     html += checklist("prepDone", "行前準備", T.prep, "prepExtra");
     html += checklist("lugDone", "行李清單", T.luggage, "lugExtra");
     html += giftHtml();
-    html += hotelsHtml(p);
     html += `<h2 id="tax">退稅流程</h2><div class="card">${taxHtml()}</div>`;
     html += `<h2 id="phr">泰文常用語</h2><div class="card"><p class="muted" style="margin-top:0">點一下放大，直接給店家看。</p>` + T.phrases.map((ph, i) => `<div class="phrase" data-ph="${i}"><div><b>${esc(ph[0])}</b><div class="th">${esc(ph[1])}</div></div><div class="ro">${esc(ph[2])}</div><button class="say" data-say="${esc(thaiSay(ph[1])[0][1])}" aria-label="播放">${SPK}</button></div>`).join("") + `</div>`;
     html += `<h2 id="emg">緊急資訊</h2><div class="card">` + T.emergency.map(e => `<div class="place"><div class="info"><b>${esc(e[0])}</b><span style="font-family:var(--mono)">${esc(e[1])}</span>${e[3] ? `<br><span class="muted">${esc(e[3])}</span>` : ""}</div><a class="go" href="tel:${esc(e[2])}">撥打</a></div>`).join("") + `</div>`;
