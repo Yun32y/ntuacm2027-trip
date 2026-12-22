@@ -170,7 +170,7 @@ window.TRIP = {
       { t: "17:00", cat: "market", name: "Mae Kha 運河市集逛逛、吃小吃", area: "古城南邊", q: "Mae Kha Canal Chiang Mai", note: "傍晚光線最好。想吃甜的可以加 Roti Pa Dae 奶奶煎餅（常排隊）。" },
       { t: "20:00", cat: "food", name: "回飯店迎接 Alan（再看要吃什麼）", area: "古城北邊／尼曼", only: ["kana", "ella", "vina", "alan"], note: "Alan 18:55 抵達機場。宵夜備案：Tong Tem Toh、Ginger Farm Kitchen、Mont Nomsod 甜點。" },
       { t: "19:30", cat: "stay", name: "到 Hi Chiangmai Hotel 放行李，和大家會合", note: "大家傍晚在 Mae Kha 運河市集，也可以直接 Grab 過去找大家。", only: ["alan"] },
-      { t: "23:00", cat: "stay", name: "到 Hi Chiangmai Hotel check in", note: "先到的團員會在飯店等大家。", only: ["puc", "yitta", "13", "luna"] },
+      { t: "23:00", cat: "stay", name: "到 Hi Chiangmai Hotel check in", note: "Puc、Yitta、13、Luna 22:00 抵達機場。因為你們有4個人可以考慮訂klook或kkday機場接送。參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i", only: ["puc", "yitta", "13", "luna"] },
       { t: "23:00", cat: "stay", name: "在飯店等深夜抵達的團員", note: "Puc、Yitta、13、Luna 22:00 抵達機場。", only: ["kana", "ella", "vina", "alan"] }
     ]},
     { date: "2027-01-14", title: "清萊象山二日遊 Day 1", group: true, stay: "The Mist Mountain 山景民宿", wx: "doichang", items: [
@@ -322,7 +322,7 @@ window.TRIP = {
 
   prep: [
     { when: "", items: ["旅平險／不便險", "確認護照效期還有 6 個月以上", "免簽：台灣護照每次最多 30 天（2026/9/15 起），這趟不用辦簽證", "入境時移民官可能抽查現金：每人準備 2 萬泰銖或等值的台幣、外幣",
-      "台灣換泰銖（少量就好，現金搭車、小費約 1,000 泰銖用，其他可到當地換）", "網路：eSIM 或 SIM 卡", "下載 Grab、Bolt"] },
+      "台灣換泰銖（少量就好，現金搭車、小費約 1,000 泰銖用，1/13請提早到的團員協助換）", "網路：eSIM 或 SIM 卡", "下載 Grab、Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
     { when: "抵達前 3 天內", items: ["填 TDAC 數位入境卡（免費，每個人都要分開填，存好 QR Code）"], tdac: true },
     { when: "回程", items: ["買滿退稅門檻的話，先到機場退稅櫃台辦理再 check in"] }
   ],

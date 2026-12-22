@@ -1,6 +1,8 @@
 (() => {
   const T = window.TRIP;
   const $ = (s, r = document) => r.querySelector(s);
+  // 文字裡的網址變成連結（「參考影片：網址」顯示成「參考影片」）
+  const lnk = s => esc(s).replace(/(參考影片：)?(https:\/\/[^\s，。）]+)/g, (m, v, u) => `<a href="${u}" target="_blank" rel="noopener">${v ? "參考影片" : "連結"}</a>`);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
     get: (k, d) => { try { const v = localStorage.getItem("cm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -362,7 +364,7 @@
   function openItem(it) {
     openSheet(`<h3 style="margin:0 0 4px;font-family:var(--serif)">${ICON[it.cat] || ""} ${esc(it.name)}</h3>
       <div class="muted">${md(selDay)}（${wk(selDay)}）${/\d/.test(it.t) ? "・約 " + esc(it.t) : "・" + esc(it.t)}${it.area ? "・" + esc(it.area) : ""}</div>
-      ${it.note ? `<p>${esc(it.note)}</p>` : ""}
+      ${it.note ? `<p>${lnk(it.note)}</p>` : ""}
       ${it.cat === "temple" ? `<div class="card alert">${TEMPLE_RULE}</div>` : ""}
       ${it.maps ? `<p style="display:flex;gap:8px;flex-wrap:wrap">${it.maps.map(([l, q]) => `<a class="btn ghost" href="${/^https:/.test(q) ? esc(q) : mapUrl(q)}" target="_blank" rel="noopener">📍 ${esc(l)}</a>`).join("")}</p>`
         : it.q || it.url ? `<p><a class="btn" href="${it.url ? esc(it.url) : mapUrl(it.q)}" target="_blank" rel="noopener">📍 Google 地圖</a></p>` : ""}
@@ -760,7 +762,7 @@
     let html = `<h2 id="${id === "prepDone" ? "prep" : "lug"}">${title}</h2><div class="card"><div class="muted">完成 ${cnt}/${keys.length}</div><div class="bar"><i style="width:${keys.length ? cnt / keys.length * 100 : 0}%"></i></div>`;
     const grp = [...groups.map(g => ({ name: g.when || g.g, items: g.items, tdac: g.tdac })), ...(extra.length ? [{ name: "自己加的", items: extra }] : [])];
     html += grp.map(g => (g.name ? `<h4 style="margin:14px 0 2px">${esc(g.name)}${g.tdac && person() ? `<span class="tag me">${md(addDays(person().arr.date, -3))} 起可以填</span>` : ""}</h4>` : "") +
-      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${esc(t)}</span></label>`; }).join("")).join("");
+      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${lnk(t)}</span></label>`; }).join("")).join("");
     html += `<div class="addrow"><input id="add-${id}" placeholder="自己加一項"><button class="btn" data-add="${id}" data-extra="${extraKey}">加入</button></div></div>`;
     return html;
   }
