@@ -5,7 +5,7 @@
   </defs>
   <rect width="512" height="512" fill="#b9c8ce"/>
   <path d="M0 250 C80 222 140 232 210 214 C280 196 340 222 410 204 C450 194 485 202 512 200 V330 H0Z" fill="#a3b6bd"/>
-  <text x="256" y="150" text-anchor="middle" font-family="'Chiron GoRound TC', sans-serif" font-weight="700" font-size="128" letter-spacing="14" fill="#fbf8f2">清邁</text>
+  <text x="256" y="205" text-anchor="middle" font-family="'Chiron GoRound TC', sans-serif" font-weight="700" font-size="128" letter-spacing="14" fill="#fbf8f2">清邁</text>
   <path d="M0 318 C90 304 180 324 270 312 C360 300 440 318 512 306 V512 H0Z" fill="#f2d7dc"/>
   <g clip-path="url(#c)" filter="url(#h)" fill="none" stroke="#6e3b2a" stroke-width="2.6" opacity=".7">
     <path d="M0 370 C140 358 280 378 512 360 M0 420 C140 408 280 428 512 410 M0 474 C140 462 280 482 512 464"/>

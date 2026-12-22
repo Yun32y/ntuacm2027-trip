@@ -787,18 +787,17 @@
   let giftPic = null;
   function giftHtml() {
     const list = store.get("gifts", []), cnt = list.filter(x => x.done).length;
-    const shops = guideAll().slice().sort((a, b) => (/購物|市集/.test(b[2]) ? 1 : 0) - (/購物|市集/.test(a[2]) ? 1 : 0));
     const row = x => { const g = x.shop && guideAll().find(z => z[1] === x.shop);
       return `<div class="place gift ${x.done ? "done" : ""}"><input type="checkbox" data-gdone="${esc(x.id)}" ${x.done ? "checked" : ""} aria-label="買了">
         ${x.img ? `<img data-gimg="${esc(x.id)}" alt="">` : ""}<div class="info"><b>${esc(x.name)}</b>${x.shop ? `<span class="muted">${esc(x.shop)}</span>` : ""}${x.note ? `<span class="gnote">${esc(x.note)}</span>` : ""}</div>
         ${x.shop ? `<a class="go" href="${esc((g && g[5]) || mapUrl(x.shop))}" target="_blank" rel="noopener">地圖</a>` : ""}<button class="heart" data-gdel="${esc(x.id)}" aria-label="刪除" style="color:var(--soft)">✕</button></div>`; };
-    // 清單是空的時候放一筆範例
+    // 範例一直放在最上面
     const ex = `<div class="place gift"><img src="gift-example.jpg" data-gex alt=""><div class="info"><b>三角椰子軟糖</b><span class="tag" style="margin:0">範例</span> <span class="muted">瓦洛洛市場</span>
         <span class="gnote">招牌有個哈哈笑三角椰子軟糖這款最推薦，椰香味濃，口感煙韌不會過甜，在清邁山甘烹設有廠房，有原味、榴蓮味、草莓味等～</span></div>
         <a class="go" href="${esc(mapUrl("Warorot Market"))}" target="_blank" rel="noopener">地圖</a></div>`;
-    return `<h2 id="gift">伴手禮</h2><div class="card">${list.length ? "" : ex}${list.length ? `<div class="muted">買了 ${cnt}/${list.length}</div><div class="bar"><i style="width:${cnt / list.length * 100}%"></i></div>` : ""}${list.map(row).join("")}
+    return `<h2 id="gift">伴手禮</h2><div class="card">${ex}${list.length ? `<div class="muted">買了 ${cnt}/${list.length}</div><div class="bar"><i style="width:${cnt / list.length * 100}%"></i></div>` : ""}${list.map(row).join("")}
       <div class="addrow"><input id="gName" maxlength="60" placeholder="想買什麼"></div>
-      <div class="addrow"><select id="gShop" class="fsel"><option value="">店家（可以不選）</option>${shops.map(g => `<option>${esc(g[1])}</option>`).join("")}</select>
+      <div class="addrow"><input id="gShop" maxlength="60" placeholder="店家">
       <label class="btn ghost ${giftPic ? "filled" : ""}">📷 ${giftPic ? "已選圖片" : "圖片"}<input type="file" accept="image/*" id="gPic" hidden></label></div>
       <div class="addrow"><input id="gNote" maxlength="200" placeholder="備註"></div>
       <button class="btn" id="gAdd" style="width:100%;margin-top:8px">加入</button></div>`;
@@ -819,7 +818,7 @@
   }
   async function addGift() {
     const name = $("#gName").value.trim(); if (!name) return $("#gName").focus();
-    const x = { id: uid(), name, shop: $("#gShop").value, note: $("#gNote").value.trim(), img: false };
+    const x = { id: uid(), name, shop: $("#gShop").value.trim(), note: $("#gNote").value.trim(), img: false };
     if (giftPic) { try { await fileDb("put", "g-" + x.id, giftPic); x.img = true; } catch { alert("圖片存不進去，先只存文字"); } }
     giftPic = null; store.set("gifts", [...store.get("gifts", []), x]);
     renderMore(); $("#gift").scrollIntoView();
