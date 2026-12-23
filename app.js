@@ -454,13 +454,13 @@
   }
   function renderGuide() {
     const n = nowCnx(), all = guideAll();
-    if (!gState.day) gState.day = dayOf(n.date) ? n.date : "2027-01-18";
+    if (!gState.day) gState.day = dayOf(n.date) ? n.date : (person() ? person().arr.date : T.start); // 出發前先選自己抵達那天
     const favs = store.get("fav", []);
     const areas = ["全部", ...new Set(all.map(g => g[0]))];
     const cats = ["全部", ...new Set(all.map(g => g[2]))];
     const dow = new Date(gState.day + "T00:00:00Z").getUTCDay();
     const list = all.filter(g => (gState.area === "全部" || g[0] === gState.area) && (gState.cat === "全部" || g[2] === gState.cat) && (!gState.fav || favs.includes(g[1])));
-    const chip = (arr, key) => `<div class="chips">${arr.map(a => `<button data-g="${key}" data-val="${esc(a)}" class="${gState[key] === a ? "sel" : ""}">${esc(a)}</button>`).join("")}</div>`;
+    const chip = (arr, key) => `<div class="chips wrap">${arr.map(a => `<button data-g="${key}" data-val="${esc(a)}" class="${gState[key] === a ? "sel" : ""}">${esc(a)}</button>`).join("")}</div>`;
     let html = `<h2>自由活動指南</h2><p class="muted">P人也可以依區域找吃、找玩。選日期之後，那天公休的店會變淡。</p>`;
     html += `<div class="chips">${T.days.filter(d => presence(person(), d.date) === "in").map(d => `<button data-g="day" data-val="${d.date}" class="${gState.day === d.date ? "sel" : ""}">${md(d.date)} 週${wk(d.date)}</button>`).join("")}</div>`;
     html += guideMap(gState.area) + chip(areas, "area") + chip(cats, "cat");
@@ -935,15 +935,29 @@
     const m = th.match(/^(.*)ค่ะ／ครับ(.*)$/);
     return m ? [["女生說", m[1] + "ค่ะ" + m[2]], ["男生說", m[1] + "ครับ" + m[2]]] : [["播放", th.replace(/／/g, " ")]];
   }
-  function speakThai(text) {
+  // 語音清單在 Chrome 是延遲載入的：第一次按時還沒有就等一下（每 0.1 秒看一次，最多 3 秒）
+  const voicesReady = async () => {
+    const S = window.speechSynthesis;
+    for (let i = 0; i < 30 && !S.getVoices().some(x => /^th/i.test(x.lang)); i++) await new Promise(r => setTimeout(r, 100));
+    return S.getVoices();
+  };
+  let lastSay = null; // 留著引用，避免 Chrome 播到一半被回收
+  const NO_TH = "這台裝置沒有泰文語音。iPhone：設定 → 輔助使用 → 朗讀內容 → 聲音 → 泰文，下載一個聲音。Android：設定 → 文字轉語音，安裝泰文。Mac：系統設定 → 輔助使用 → 朗讀內容 → 系統聲音 → 管理聲音，勾選泰文。";
+  function sayNow(S, text, v) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "th-TH"; u.rate = 0.8; if (v) u.voice = v; lastSay = u;
+    if (S.speaking || S.pending) { S.cancel(); setTimeout(() => S.speak(u), 60); } // 和 cancel 隔開，Chrome 才不會吞掉
+    else S.speak(u);
+  }
+  async function speakThai(text) {
     const S = window.speechSynthesis;
     if (!S) return alert("這個瀏覽器不能播放語音");
-    const v = S.getVoices().find(x => /^th/i.test(x.lang));
-    if (!v && S.getVoices().length) return alert("這支手機沒有泰文語音。iPhone：設定 → 輔助使用 → 朗讀內容 → 聲音 → 泰文，下載一個聲音。Android：設定 → 文字轉語音，安裝泰文。");
-    S.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "th-TH"; u.rate = 0.8; if (v) u.voice = v;
-    S.speak(u);
+    // 已經有泰文語音就馬上播（iPhone 要在按下去的當下播）；清單還沒載入（電腦版 Chrome 第一次）才等
+    let v = S.getVoices().find(x => /^th/i.test(x.lang));
+    if (v) return sayNow(S, text, v);
+    const all = await voicesReady(); v = all.find(x => /^th/i.test(x.lang));
+    if (!v && all.length) return alert(NO_TH);
+    sayNow(S, text, v);
   }
 
   // ---------- 下方滑出 ----------
