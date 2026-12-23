@@ -175,7 +175,7 @@ window.TRIP = {
       { t: "23:00", cat: "stay", name: "到 Hi Chiangmai Hotel check in", note: "Puc、Yitta、13、Luna 22:00 抵達機場。因為你們有4個人可以考慮訂klook或kkday機場接送。參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i", only: ["puc", "yitta", "13", "luna"] },
       { t: "23:00", cat: "stay", name: "在飯店等深夜抵達的團員", note: "Puc、Yitta、13、Luna 22:00 抵達機場。", only: ["kana", "ella", "vina", "alan"] }
     ]},
-    { date: "2027-01-14", title: "清萊象山二日遊 Day 1", group: true, stay: "The Mist Mountain 山景民宿", wx: "doichang", items: [
+    { date: "2027-01-14", title: "清萊象山二日遊 Day 1", group: true, stay: "The Mist Mountain 山景民宿", wx: "doichang", remind: "需給導遊／司機小費（每人 300 泰銖 × 2 日）", items: [
       { t: "09:00", cat: "move", name: "旅行社專車從飯店出發", note: "時間是旅行社的預估，實際會配合我們的狀況調整。" },
       { t: "11:00", cat: "sight", name: "象山觀景天然湖 Doi Chang", q: "Doi Chang Chiang Rai" },
       { t: "12:00", cat: "food", name: "午餐：More Mountain Doi Chang", note: "含在團費內" },
@@ -333,7 +333,7 @@ window.TRIP = {
 
   prep: [
     { when: "", items: ["旅平險／不便險", "確認護照效期還有 6 個月以上", "免簽：台灣護照每次最多 30 天（2026/9/15 起），這趟不用辦簽證", "入境時移民官可能抽查現金：每人準備 2 萬泰銖或等值的台幣、外幣",
-      "台灣換泰銖（少量就好，現金搭車、小費約 1,000 泰銖用，1/13請提早到的團員協助換）", "網路：eSIM 或 SIM 卡", "下載 Grab、Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
+      "台灣換泰銖（少量就好，現金搭車、小費約 1,000 泰銖用，1/13請提早到的團員協助換）", "泰國有小費文化，準備一些 20、100 泰銖小鈔（參考行情按摩約 50–100、飯店行李每件約 20、餐廳沒收服務費可留 20–50，不強制給，給多少可以看服務滿不滿意。）", "網路：eSIM 或 SIM 卡", "下載 Grab、Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
     { when: "抵達前 3 天內", items: ["填 TDAC 數位入境卡（免費，每個人都要分開填，存好 QR Code）"], tdac: true },
     { when: "回程", items: ["買滿退稅門檻的話，先到機場退稅櫃台辦理再 check in"] }
   ],
@@ -342,8 +342,8 @@ window.TRIP = {
     { g: "證件", items: ["護照", "護照照片頁拍照存在手機", "2 張證件照（護照遺失補辦用）", "TDAC 的 QR Code 截圖", "電子機票", "信用卡"] },
     { g: "金錢", items: ["泰銖現金", "台幣（到當地換）", "錢包"] },
     { g: "3C", items: ["手機", "充電線", "行動電源（要隨身帶，不能托運）", "轉接頭（泰國插座大多可以直接插台灣的扁腳插頭）"] },
-    { g: "衣物", items: ["薄外套（早晚涼）", "象山用的厚外套", "進寺廟用的長褲或長裙", "可以遮肩的上衣或披肩", "好走的鞋"] },
-    { g: "盥洗", items: ["牙刷牙膏", "保養品／化妝品", "防曬"] },
+    { g: "衣物", items: ["薄外套（早晚涼）", "象山用的厚外套", "進寺廟用的長褲或長裙", "可以遮肩的上衣或披肩", "好走的鞋", "內衣褲", "睡衣", "日常穿搭"] },
+    { g: "盥洗", items: ["牙刷牙膏", "保養品／化妝品", "防曬", "毛巾（若在意個人衛生）"] },
     { g: "藥品", items: ["防蚊液", "腸胃藥", "個人常備藥", "OK 繃"] },
     { g: "其他", items: ["逛市集用的環保袋", "水壺", "遮陽傘"] }
   ],

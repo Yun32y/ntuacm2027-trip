@@ -45,6 +45,7 @@
     receipt: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M6 3 H18 V21 L15 19.4 L12 21 L9 19.4 L6 21Z" transform="translate(1.2 1)"/><path class="hl" d="M6 3 H18 V21 L15 19.4 L12 21 L9 19.4 L6 21 Z M9 8 H15 M9 11.5 H15 M9 15 H13"/></svg>`,
     bubble: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M4 6 H20 V15 H11 L7 19 V15 H4Z" transform="translate(1.2 1)"/><path class="hl" d="M4 5.8 H20 V15.2 H11 L7 19 V15.2 H4 Z M8.5 10.5 h.1 M12 10.5 h.1 M15.5 10.5 h.1"/></svg>`,
     sos: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M12 4 A8 8 0 1 1 11.9 4Z" transform="translate(1.2 1)"/><path class="hl" d="M12 3.8 A8.2 8.2 0 1 1 11.9 3.8 Z M12 8 A4 4 0 1 1 11.9 8 Z M6.3 6.3 L9.2 9.2 M17.7 6.3 L14.8 9.2 M6.3 17.7 L9.2 14.8 M17.7 17.7 L14.8 14.8"/></svg>`,
+    note: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M5 4 H16 V20 H5Z" transform="translate(1.2 1)"/><path class="hl" d="M5 3.8 H16 V20.2 H5 Z M7.6 3.8 V20.2 M9.8 8 H13.6 M9.8 11 H13.6 M20.5 6.5 L14 17.5 L13.2 20 L15.2 18.4 L21.7 7.3 Z"/></svg>`,
     gift: `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M5 10 H19 V20 H5Z" transform="translate(1.2 1)"/><path class="hl" d="M4.5 7.6 H19.5 V10.6 H4.5 Z M5.5 10.6 V20 H18.5 V10.6 M12 7.6 V20 M12 7.6 Q8.2 3.2 6.8 5.3 Q5.9 7.2 12 7.6 Q15.8 3.2 17.2 5.3 Q18.1 7.2 12 7.6"/></svg>`,
   };
   // 首頁插畫：清邁早市的一張桌子（灰藍天空、素帖山和塔、山上的溜索、塔佩門、紅色雙條車（會從中間開到右邊）、蘭納天燈、雞蛋花；粉紅格子桌布上放椰子、咖哩麵 Khao Soi、泰式奶茶）。
@@ -212,6 +213,7 @@
     }
     // 寺廟提醒：今天或明天
     const today = dayOf(n.date), tmr = dayOf(addDays(n.date, 1));
+    if (pres === "in" && today && today.remind) html += `<div class="card warn"><b>💰 今天的提醒</b><br>${esc(today.remind)}</div>`;
     if (pres === "in" && hasTemple(today, p)) html += `<div class="card alert"><b>🛕 今天有寺廟行程</b><br>${TEMPLE_RULE}</div>`;
     else if (presence(p, addDays(n.date, 1)) === "in" && hasTemple(tmr, p) && n.date >= addDays(p.arr.date, -1)) html += `<div class="card warn"><b>🛕 明天有寺廟行程</b><br>今晚先把衣服挑好：${TEMPLE_RULE}</div>`;
     // 航班
@@ -338,12 +340,13 @@
     let html = `<div class="days" id="strip">${strip}</div>`;
     html += `<div class="card dayhead"><h3>${esc(day.title)}</h3>${hotelOn(p, day.date) ? `<button class="tag" data-hotel="${T.hotels.indexOf(hotelOn(p, day.date))}">${ICON.stay} 今晚住 ${esc(day.stay || hotelOn(p, day.date).name)} ›</button>` : day.stay ? `<span class="tag">今晚住 ${esc(day.stay)}</span>` : ""}`;
     html += `<div id="dayWx" style="margin-top:10px" class="muted">天氣載入中…</div>${routeUrl(day, p) ? `<a class="btn ghost" style="width:100%;margin-top:10px" href="${routeUrl(day, p)}" target="_blank" rel="noopener">${ICON.sight} 今天 Google Map 路線</a>` : ""}</div>`;
+    if (day.remind && pres === "in") html += `<div class="card warn"><b>💰 提醒</b><br>${esc(day.remind)}</div>`;
     if (hasTemple(day, p) && pres === "in") html += `<div class="card alert"><b>🛕 今天有寺廟</b><br>${TEMPLE_RULE}</div>`;
     // 「我不去」：自己隱藏的原本行程（只存手機，鍵：日期|時間|名稱）
     const hid = store.get("hidden", {}), hk = it => day.date + "|" + it.t + "|" + it.name;
     const all = itemsFor(day, p), items = all.filter(it => !hid[hk(it)]), hidden = all.filter(it => hid[hk(it)]);
     // 打勾：只算自己看得到的行程，存在手機（鍵：日期|時間|名稱）
-    const done = store.get("done", {}), dk = it => day.date + "|" + it.t + "|" + it.name;
+    const done = store.get("done", {}), notes = store.get("notes", {}), dk = it => day.date + "|" + it.t + "|" + it.name;
     const can = it => visible(it, p) && pres === "in";
     const todo = items.filter(can), cnt = todo.filter(it => done[dk(it)]).length;
     if (todo.length) html += `<p class="muted" style="margin:10px 0 0;text-align:right">${cnt}/${todo.length} 已完成</p>`;
@@ -351,11 +354,13 @@
       const mine = it.mine || (it.only && p && it.only.includes(p.id));
       const dim = !visible(it, p) || (pres !== "in" && !it.mine), ok = can(it) && done[dk(it)];
       return `<div class="item ${dim ? "dim" : ""} ${mine ? "mine" : ""} ${ok ? "done" : ""}"><div class="t">${esc(it.t)}</div><div class="ic c-${it.cat}">${ICON[it.cat] || "•"}</div>
-        <button class="body" data-item="${i}"><b>${esc(it.name)}</b>${it.area ? `<span class="area">${esc(it.area)}</span>` : ""}</button>
+        <button class="body" data-item="${i}"><b>${esc(it.name)}</b>${it.area ? `<span class="area">${esc(it.area)}</span>` : ""}${notes[dk(it)] ? `<span class="nsnip">📝 ${esc(notes[dk(it)].length > 30 ? notes[dk(it)].slice(0, 30) + "…" : notes[dk(it)])}</span>` : ""}</button>
         ${can(it) ? `<button class="chk" data-done="${esc(dk(it))}" aria-label="完成">${ok ? "✓" : ""}</button>` : "<span></span>"}</div>`;
     }).join("") + `</div>`;
     if (hidden.length) html += `<details class="hid"><summary class="muted">已隱藏 ${hidden.length} 項</summary>${hidden.map(it => `<div class="place"><div class="info">${esc(it.t)}　${esc(it.name)}</div><button class="btn ghost" data-unhide="${esc(hk(it))}" style="min-height:32px;padding:0 12px">拿回來</button></div>`).join("")}</details>`;
     if (pres === "in" && !day.group) html += `<button class="btn ghost" data-myadd style="width:100%;margin-top:12px">＋ 加我的行程</button>`;
+    const nCnt = Object.keys(store.get("notes", {})).length;
+    if (nCnt) html += `<button class="btn ghost" data-notes style="width:100%;margin-top:12px">📝 我的旅行筆記（${nCnt}）</button>`;
     v.innerHTML = html;
     v._items = items;
     const s = $("#strip .sel"); if (s) s.scrollIntoView({ inline: "center", block: "nearest" });
@@ -369,6 +374,7 @@
       ${it.maps ? `<p style="display:flex;gap:8px;flex-wrap:wrap">${it.maps.map(([l, q]) => `<a class="btn ghost" href="${/^https:/.test(q) ? esc(q) : mapUrl(q)}" target="_blank" rel="noopener">📍 ${esc(l)}</a>`).join("")}</p>`
         : it.q || it.url ? `<p><a class="btn" href="${it.url ? esc(it.url) : mapUrl(it.q)}" target="_blank" rel="noopener">📍 Google 地圖</a></p>` : ""}
       ${/去機場|回程/.test(it.name) && it.cat === "move" ? `<div class="card warn"><b>退稅流程</b>${taxHtml()}</div>` : ""}
+      <div class="nbox"><b>📝 我的筆記</b><textarea data-note="${esc(selDay + "|" + it.t + "|" + it.name)}" maxlength="1000" placeholder="寫點心得…">${esc(store.get("notes", {})[selDay + "|" + it.t + "|" + it.name] || "")}</textarea></div>
       ${!it.own && !it.mine && !dayOf(selDay).group && presence(person(), selDay) === "in" ? `<button class="btn ghost" data-hide="${esc(selDay + "|" + it.t + "|" + it.name)}" style="width:100%">我不去，從我的行程拿掉</button>` : ""}
       ${it.own ? `<div style="display:flex;gap:8px"><button class="btn ghost" data-myedit="${esc(it.id)}" style="flex:1">修改</button><button class="btn ghost" data-mydel="${esc(it.id)}">刪除</button></div>` : ""}`);
   }
@@ -574,7 +580,8 @@
   const acct = () => store.get("acct", { expenses: [], places: [], prepaid: [], at: 0 });
   const queue = () => store.get("q", []);
   const share = x => x.amt / x.split.length;
-  const okUrl = u => /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/.test(u || "") ? u : "";
+  // 只收 Google 地圖網址（網域要完整對上，google.壞人.com 這種不收）
+  const okUrl = u => /^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(www\.|maps\.)?google\.(com|com\.[a-z]{2}|co\.[a-z]{2})(\/maps|\/?\?)|maps\.google\.(com|com\.[a-z]{2}|co\.[a-z]{2})\/)/.test(u || "") ? u : "";
   let syncing = false, syncErr = "";
   async function api(params) {
     const r = await fetch(T.api + "?" + new URLSearchParams(params));
@@ -823,6 +830,23 @@
     $("#v-more").innerHTML = html;
     giftThumbs();
   }
+  // 旅行筆記：每個行程的心得，只存在自己手機；照日期、時間排
+  function notesList() {
+    const n = store.get("notes", {});
+    return Object.keys(n).map(k => { const [d, t, ...rest] = k.split("|"); return { d, t, name: rest.join("|"), text: n[k] }; })
+      .sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : hm(a.t) < hm(b.t) ? -1 : 1);
+  }
+  function notesHtml() {
+    const list = notesList(), p = person();
+    let h = `<h3 style="margin:0 0 4px">📝 我的旅行筆記</h3>`;
+    if (!list.length) return h + `<p class="muted">還沒有筆記</p>`;
+    let last = "";
+    list.forEach(x => {
+      if (x.d !== last) { h += `<h4 style="margin:12px 0 2px">${md(x.d)}（${wk(x.d)}）${p ? "Day " + dayNo(p, x.d) : ""}</h4>`; last = x.d; }
+      h += `<div class="jn"><b>${esc(x.name)}</b><p>${esc(x.text).replace(/\n/g, "<br>")}</p></div>`;
+    });
+    return h + `<button class="btn ghost" id="notesCopy" style="width:100%;margin-top:10px">複製全部文字</button>`;
+  }
   // 伴手禮清單：只存在自己手機（localStorage），圖片縮小後放 IndexedDB
   let giftPic = null;
   function giftHtml() {
@@ -962,7 +986,8 @@
 
   // ---------- 下方滑出 ----------
   function openSheet(html) { $("#sheetBody").onclick = null; $("#sheetBody").innerHTML = html; $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); }
-  function closeSheet() { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); }
+  let noteDirty = false;
+  function closeSheet() { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); if (noteDirty) { noteDirty = false; const y = window.scrollY; R[cur](); window.scrollTo(0, y); } }
   $("#sheetBg").onclick = closeSheet;
 
   // ---------- 切換分頁 ----------
@@ -1034,6 +1059,8 @@
     const cp = t.closest("[data-copy]");
     if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => { cp.textContent = "已複製 ✓"; }, () => {}); return; }
     if (t.id === "gAdd") return addGift();
+    if (t.closest("[data-notes]")) return openSheet(notesHtml());
+    if (t.id === "notesCopy") { let last = "", out = ""; notesList().forEach(x => { if (x.d !== last) { out += (out ? "\n" : "") + `${md(x.d)}（${wk(x.d)}）\n`; last = x.d; } out += `・${x.name}\n${x.text}\n`; }); navigator.clipboard?.writeText(out.trim()).then(() => { t.textContent = "已複製 ✓"; }, () => {}); return; }
     const gi = t.closest("[data-gimg], [data-gex]"); if (gi) return openSheet(`<img src="${gi.src}" style="width:100%;border-radius:12px">`);
     const gd = t.closest("[data-gdel]");
     if (gd) { if (confirm("刪掉這一項？")) { const k = gd.dataset.gdel; fileDb("delete", "g-" + k).catch(() => {}); store.set("gifts", store.get("gifts", []).filter(x => x.id !== k)); const y = window.scrollY; renderMore(); window.scrollTo(0, y); } return; }
@@ -1047,6 +1074,8 @@
     if (dp && confirm("確定刪除這個點？")) { if (dp.dataset.local) store.set("myPlaces", store.get("myPlaces", []).filter(x => x.id !== dp.dataset.delp)); else pushOp({ type: "delPlace", id: dp.dataset.delp }); return renderGuide(); }
   });
   document.addEventListener("input", e => {
+    const nt = e.target.closest && e.target.closest("[data-note]");
+    if (nt) { const n = store.get("notes", {}), v = nt.value.trim(); if (v) n[nt.dataset.note] = nt.value; else delete n[nt.dataset.note]; store.set("notes", n); noteDirty = true; }
     const pn = e.target.closest && e.target.closest("[data-pnr]");
     if (pn) { store.set("tixOwner", (person() || {}).id || ""); store.set("pnr", { ...store.get("pnr", {}), [pn.dataset.pnr]: pn.value.trim().toUpperCase() }); pn.classList.toggle("filled", !!pn.value.trim()); }
   });

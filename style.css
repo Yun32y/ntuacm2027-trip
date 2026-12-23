@@ -195,7 +195,7 @@ button.tag { border: 0; cursor: pointer; font-family: inherit; }
 /* 行程打勾 */
 .item .chk { width: 30px; height: 30px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; }
 .item.done .chk { background: var(--accent-dk); border-color: var(--accent-dk); }
-.item.done .body { opacity: .5; }
+.item.done .body > b, .item.done .body > .area { opacity: .5; }
 .item.done .body b { text-decoration: line-through; }
 
 /* 首頁手繪插畫 */
@@ -282,3 +282,9 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .gmap .gz.on text { fill: #fff; }
 .gmap .ghouse path, .gmap .ghouse rect:first-of-type { fill: var(--wine); }
 .gmap .gnote { font-size: 7px; fill: #807268; font-family: var(--font); paint-order: stroke; stroke: #e4eaec; stroke-width: 3px; }
+.nsnip { display: block; margin-top: 6px; font-size: .82rem; color: var(--ink); background: #fff7e6; border-radius: 8px; padding: 4px 8px; }
+.nbox { border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 12px 0; background: var(--paper); }
+.nbox textarea { display: block; width: 100%; box-sizing: border-box; min-height: 90px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; background: #fff; resize: vertical; }
+.jn { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.jn p { margin: 4px 0 0; }
+.jn:last-of-type { border-bottom: 0; }
