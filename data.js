@@ -214,7 +214,6 @@ window.TRIP = {
     { date: "2027-01-18", title: "跟里長閒晃或自由安排", stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
       { t: "11:00", cat: "stay", name: "Ma Vieng 退房，行李寄放到 Hi Chiangmai Hotel", maps: [["Ma Vieng", "https://maps.app.goo.gl/vcDNW1n1esMg5JV97"], ["Hi Chiangmai Hotel", "Hi Chiangmai Hotel"]] },
       { t: "11:15", cat: "food", name: "Gopuek Godum 四色吐司早午餐", area: "古城西北", q: "Gopuek Godum Chiangmai", note: "07:30–14:00，週二休息。搭車約 10 分鐘。" },
-      { t: "12:00", cat: "cafe", name: "若提早退房，可到野餐咖啡廳 Early Owls", area: "古城北邊", q: "Early Owls", maps: [["Early Owls", "https://maps.app.goo.gl/imHw6k9eUpKYpCGTA"]], note: "12:00–14:00 之間，有草地可以野餐、做瑜伽。" },
       { t: "12:30", cat: "shop", name: "逛尼曼：One Nimman、服飾店、咖啡", area: "尼曼區", q: "One Nimman" },
       { t: "15:30", cat: "temple", name: "來康寺 Wat Phra That Doi Kham", area: "西南山上", q: "Wat Phra That Doi Kham", note: "車程約 30 分鐘，傍晚看夕陽和市景，免門票。" },
       { t: "18:00", cat: "market", name: "清邁大學後門夜市 Lang Mor", area: "清大西邊", q: "Lang Mor Night Market", maps: [["Lang Mor 夜市", "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"]], note: "是後門夜市，不要跑到前門的 Kad Na Mor。必吃：大 7-Eleven 正對面的爆辣打拋飯（不要輕易點特辣），附近攤位的龍眼冰。" },
@@ -224,6 +223,7 @@ window.TRIP = {
       { t: "08:00", cat: "food", name: "Khao Soi Maesai 早餐", area: "古城北邊", q: "Khao Soi Maesai", note: "飯店步行約 3 分鐘" },
       { t: "09:00", cat: "move", name: "Yitta、13 出發去機場", note: "CI852 11:25、BR258 11:50", only: ["yitta", "13"] },
       { t: "12:00", cat: "stay", name: "Hi Chiangmai Hotel 退房，Alan 寄放行李", only: ["kana", "ella", "alan"] },
+      { t: "中午", cat: "cafe", name: "若提早退房，可到野餐咖啡廳 Early Owls", area: "古城北邊", q: "Early Owls", maps: [["Early Owls", "https://maps.app.goo.gl/imHw6k9eUpKYpCGTA"]], note: "12:00–14:00 之間，有草地可以野餐、做瑜伽。" },
       { t: "14:00", cat: "stay", name: "Home Chiangmai Hotel check in", note: "和 Hi 步行約 4 分鐘", only: ["kana", "ella"] },
       { t: "17:00", cat: "move", name: "Alan 出發去機場", note: "UO755 19:40", only: ["alan"] },
       { t: "傍晚", cat: "temple", name: "古城散步：塔佩門、柴迪隆寺，晚餐 Baan Landai", area: "古城內", q: "Baan Landai Fine Thai Cuisine", maps: [["塔佩門", "Tha Phae Gate"], ["柴迪隆寺", "Wat Chedi Luang"], ["Baan Landai", "Baan Landai Fine Thai Cuisine"]], note: "柴迪隆寺 1/17 和 1/19 選一天進去就好。", only: ["kana", "ella"] }
