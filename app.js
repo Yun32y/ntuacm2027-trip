@@ -812,8 +812,8 @@
     const keys = [...all, ...extra.map(t => "自己加的|" + t)];
     const cnt = keys.filter(k => done[k]).length;
     let html = `<h2 id="${id === "prepDone" ? "prep" : "lug"}">${title}</h2><div class="card"><div class="muted">完成 ${cnt}/${keys.length}</div><div class="bar"><i style="width:${keys.length ? cnt / keys.length * 100 : 0}%"></i></div>`;
-    const grp = [...groups.map(g => ({ name: g.when || g.g, items: g.items, tdac: g.tdac })), ...(extra.length ? [{ name: "自己加的", items: extra }] : [])];
-    html += grp.map(g => (g.name ? `<h4 style="margin:14px 0 2px">${esc(g.name)}${g.tdac && person() ? `<span class="tag me">${md(addDays(person().arr.date, -3))} 起可以填</span>` : ""}</h4>` : "") +
+    const grp = [...groups.map(g => ({ name: g.when || g.g, items: g.items, tdac: g.tdac, note: g.note })), ...(extra.length ? [{ name: "自己加的", items: extra }] : [])];
+    html += grp.map(g => (g.name ? `<h4 style="margin:14px 0 2px">${esc(g.name)}${g.tdac && person() ? `<span class="tag me">${md(addDays(person().arr.date, -3))} 起可以填</span>` : ""}</h4>${g.note ? `<div class="muted" style="font-size:.82rem;margin-bottom:2px">（${esc(g.note)}）</div>` : ""}` : "") +
       g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${lnk(t)}</span></label>`; }).join("")).join("");
     html += `<div class="addrow"><input id="add-${id}" placeholder="自己加一項"><button class="btn" data-add="${id}" data-extra="${extraKey}">加入</button></div></div>`;
     return html;
@@ -828,11 +828,11 @@
     let html = moreCards();
     html += hotelsHtml(p);
     html += checklist("prepDone", "行前準備", T.prep, "prepExtra");
-    html += checklist("lugDone", "行李清單", T.luggage, "lugExtra");
+    html += checklist("lugDone", `行李清單<small style="font-size:.6em;font-weight:400">（<a href="https://tw.trip.com/guide/info/%E6%B3%B0%E5%9C%8B%E7%A6%81%E5%B8%B6%E7%89%A9%E5%93%81.html" target="_blank" rel="noopener">打包前請詳讀</a>）</small>`, T.luggage, "lugExtra");
     html += giftHtml();
     html += `<h2 id="tax">退稅流程</h2><div class="card">${taxHtml()}</div>`;
     html += `<h2 id="phr">泰文常用語</h2><div class="card"><p class="muted" style="margin-top:0">點一下放大，直接給店家看。</p>` + T.phrases.map((ph, i) => `<div class="phrase" data-ph="${i}"><div><b>${esc(ph[0])}</b><div class="th">${esc(ph[1])}</div></div><div class="ro">${esc(ph[2])}</div><button class="say" data-say="${esc(thaiSay(ph[1])[0][1])}" aria-label="播放">${SPK}</button></div>`).join("") + `</div>`;
-    html += `<h2 id="emg">緊急資訊</h2><div class="card">` + T.emergency.map(e => `<div class="place"><div class="info"><b>${esc(e[0])}</b><span style="font-family:var(--mono)">${esc(e[1])}</span>${e[3] ? `<br><span class="muted">${esc(e[3])}</span>` : ""}</div><a class="go" href="tel:${esc(e[2])}">撥打</a></div>`).join("") + `</div>`;
+    html += `<h2 id="emg">緊急資訊</h2><div class="card">` + T.emergency.map(e => `<div class="place"><div class="info"><b>${esc(e[0])}</b><span style="font-family:var(--mono)">${esc(e[1])}</span>${e[3] ? `<br><span class="muted">${esc(e[3])}</span>` : ""}</div><a class="go" ${/^https:/.test(e[2]) ? `href="${esc(e[2])}" target="_blank" rel="noopener"` : `href="tel:${esc(e[2])}"`}>${/^https:/.test(e[2]) ? "看文章" : "撥打"}</a></div>`).join("") + `</div>`;
     html += `<div class="card"><b>🛂 護照遺失</b><ol style="margin:8px 0 0;padding-left:1.3em">${T.passportLost.map(x => `<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol></div>`;
     $("#v-more").innerHTML = html;
     giftThumbs();
@@ -864,7 +864,7 @@
         ${x.shop ? `<a class="go" href="${esc((g && g[5]) || mapUrl(x.shop))}" target="_blank" rel="noopener">地圖</a>` : ""}<button class="heart" data-gdel="${esc(x.id)}" aria-label="刪除" style="color:var(--soft)">✕</button></div>`; };
     // 範例一直放在最上面
     const ex = `<div class="place gift"><img src="gift-example.jpg" data-gex alt=""><div class="info"><b>三角椰子軟糖</b><span class="tag" style="margin:0">範例</span> <span class="muted">瓦洛洛市場</span>
-        <span class="gnote">招牌有個哈哈笑三角椰子軟糖這款最推薦，椰香味濃，口感煙韌不會過甜，在清邁山甘烹設有廠房，有原味、榴蓮味、草莓味等～</span></div>
+        <span class="gnote">廢氏清邁文章：招牌有個哈哈笑三角椰子軟糖最推薦，椰香味濃，口感煙韌不會過甜，在清邁山甘烹設有廠房，有原味、榴蓮味、草莓味等。</span></div>
         <a class="go" href="${esc(mapUrl("Warorot Market"))}" target="_blank" rel="noopener">地圖</a></div>`;
     return `<h2 id="gift">伴手禮</h2><div class="card">${ex}${list.length ? `<div class="muted">買了 ${cnt}/${list.length}</div><div class="bar"><i style="width:${cnt / list.length * 100}%"></i></div>` : ""}${list.map(row).join("")}
       <div class="addrow"><input id="gName" maxlength="60" placeholder="想買什麼"></div>
