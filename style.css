@@ -272,3 +272,13 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .gift.done .info b { text-decoration: line-through; }
 @media (max-width: 559px) { .quick button:last-child:nth-child(odd) { grid-column: span 2; } }
 .gift .gnote { display: block; font-size: .85rem; margin-top: 2px; }
+.gmap { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 6px 0 10px; }
+.gmap .gt { font-size: 9px; fill: #6b5d55; font-family: var(--font); }
+.gmap .gh { font-size: 7px; fill: var(--wine); font-family: var(--font); }
+.gmap .gz { cursor: pointer; }
+.gmap .gz rect { fill: var(--paper); stroke: var(--accent); stroke-width: 1; }
+.gmap .gz text { font-size: 9.5px; text-anchor: middle; fill: var(--accent-dk); font-weight: 700; font-family: var(--font); }
+.gmap .gz.on rect { fill: var(--blue); stroke: var(--blue); }
+.gmap .gz.on text { fill: #fff; }
+.gmap .ghouse path, .gmap .ghouse rect:first-of-type { fill: var(--wine); }
+.gmap .gnote { font-size: 7px; fill: #807268; font-family: var(--font); paint-order: stroke; stroke: #e4eaec; stroke-width: 3px; }

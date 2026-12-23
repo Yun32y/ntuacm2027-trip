@@ -161,7 +161,7 @@ window.TRIP = {
   days: [
     { date: "2027-01-12", title: "Kana、Ella 先抵達", group: true, stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
       { t: "23:10", cat: "stay", name: "Hi Chiangmai Hotel", area: "古城北邊", q: "Hi Chiangmai Hotel" },
-      { t: "深夜", cat: "food", name: "Mooyim JimJum 小陶鍋宵夜（可選）", area: "古城北邊", q: "Mooyim JimJum Hotpot Restaurant Chiang Mai", note: "在地人愛吃的泰北小火鍋，17:00–03:00，人多要拿號。步行約 16 分鐘，建議搭車。" }
+      { t: "深夜", cat: "food", name: "Mooyim JimJum 小陶鍋宵夜（有1.2店）", area: "古城北邊", q: "Mooyim JimJum Hotpot Restaurant Chiang Mai", maps: [["一店", "Mooyim JimJum Hotpot Restaurant Chiang Mai"], ["二店", "https://maps.app.goo.gl/SAgeCoA373dzHRVp7"]], note: "在地人愛吃的泰北小火鍋，17:00–03:00。步行約 16 分鐘，建議搭車。" }
     ]},
     { date: "2027-01-13", title: "集合日", stay: "Hi Chiangmai Hotel（含早餐）", wx: "cnx", items: [
       { t: "上午", cat: "food", name: "睡到飽，或吃 Khao Soi Maesai／So good coffee", area: "古城北邊", q: "Khao Soi Maesai", maps: [["Khao Soi Maesai", "Khao Soi Maesai"], ["So good coffee", "So good coffee & smoothie"]], note: "兩間都在飯店步行約 3 分鐘。Huen Muan Jai 週三休息，今天不要去。" },
@@ -192,18 +192,18 @@ window.TRIP = {
       { t: "13:00", cat: "temple", name: "清萊白廟 Wat Rong Khun", q: "Wat Rong Khun" },
       { t: "16:30", cat: "cafe", name: "Rock n' River 溪流咖啡廳", note: "飲品自費" },
       { t: "18:30", cat: "stay", name: "回到清邁：Ma Vieng Chiang Mai", area: "古城北邊", q: "Ma Vieng Chiang Mai, 12 Hussadhisawee Rd, Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300", note: "導遊和司機的小費是每人 300 泰銖 × 2 天，不含在團費內。" },
-      { t: "晚餐", cat: "food", name: "Huen Muan Jai，或搭車去尼曼 KaPaO", area: "古城北邊／尼曼", q: "Huen Muan Jai", maps: [["Huen Muan Jai", "Huen Muan Jai"], ["KaPaO", "KaPaO Thai Kaprao Stir-fried Nimman"]], note: "還有體力的話，可以逛尼曼 Soi 6 的週五夜市。" }
+      { t: "晚餐", cat: "food", name: "米其林泰北菜Huen Muan Jai（步行3分鐘），或搭車去尼曼區 KaPaO打拋豬飯", area: "古城北邊／尼曼", q: "Huen Muan Jai", maps: [["Huen Muan Jai", "Huen Muan Jai"], ["KaPaO", "KaPaO Thai Kaprao Stir-fried Nimman"]], note: "還有體力的話，可以逛尼曼 Soi 6 的週五夜市。" }
     ]},
     { date: "2027-01-16", title: "包車一日遊：南郊", group: true, stay: "Ma Vieng Chiang Mai", wx: "cnx", items: [
       { t: "08:30", cat: "move", name: "阿明包車接送，先吃早餐", note: "包車一天 4,000 泰銖，含油錢和保險。里長已經先付 1,000 泰銖訂金。" },
       { t: "上午", cat: "sight", name: "Pha Chor 峽谷（Mae Wang 國家公園）", area: "南郊", q: "Pha Chor Mae Wang", note: "早上比較涼，所以先去。08:30–16:30，成人 100 泰銖，汽車 30 泰銖，要付現金。" },
       { t: "上午", cat: "sight", name: "Mae Tia 瀑布", area: "南郊", q: "Mae Tia Waterfall", note: "導航用「Actual」那顆圖釘。和 Pha Chor 分開收費，成人 100 泰銖。" },
-      { t: "午餐", cat: "food", name: "午餐：阿明推薦，或藝術村 Yook Samai", area: "清大西邊", q: "Yook Samai Chiang Mai", note: "目標是 16:00 前到藝術村。" },
+      { t: "午餐", cat: "food", name: "午餐：阿明推薦，或藝術村 Yook Samai", area: "清大西邊", q: "Yook Samai Chiang Mai" },
       { t: "下午", cat: "shop", name: "Baan Kang Wat 藝術村＋Obchoei 甜點", area: "清大西邊", q: "Baan Kang Wat", maps: [["Baan Kang Wat", "Baan Kang Wat"], ["Obchoei", "Obchoei Chiang Mai"]], note: "攤位開到 18:00，17:00 後陸續收攤。可以加去悟孟寺（包車順路）。" },
       { t: "傍晚", cat: "massage", name: "Calm Massage（Chiang Mai Gate）", area: "古城南邊", q: "Calm Massage and Spa Chiang Mai Gate", note: "建議先預約" },
       { t: "晚上", cat: "market", name: "Wua Lai 週六夜市", area: "古城南邊", q: "Wualai Walking Street", note: "從按摩店走過去約 5 分鐘" }
     ]},
-    { date: "2027-01-17", title: "睡到飽日，自由安排", stay: "Ma Vieng Chiang Mai", wx: "cnx", plans: true, items: [
+    { date: "2027-01-17", title: "睡到飽日，跟里長閒晃或自由安排", stay: "Ma Vieng Chiang Mai", wx: "cnx", plans: true, items: [
       { t: "10:00", cat: "market", name: "A 方案：Meena 早午餐 → 雨樹市集", area: "東郊", q: "Meena Rice Based Cuisine", maps: [["Meena", "Meena Rice Based Cuisine"], ["Chamchaa 雨樹市集", "Chamchaa Market"]], note: "車程約 30 分鐘。雨樹市集只有週末，約 09:00–14:30。" },
       { t: "12:00", cat: "market", name: "B 方案：睡到中午 → 脆皮豬肉飯 → 真心市集", area: "古城北邊", q: "Neng Earthen Jar Roast Pork", maps: [["Neng 脆皮豬肉飯", "Neng Earthen Jar Roast Pork"], ["真心市集", "Jing Jai Market"]], note: "真心市集週末攤位大約下午就收，吃完早點過去。" },
       { t: "15:00", cat: "shop", name: "瓦洛洛市場買伴手禮、藤編一條街", area: "古城東邊", q: "Warorot Market", maps: [["瓦洛洛市場", "Warorot Market"], ["藤編一條街", "Chang Moi Rattan Street"]], note: "兩個地方走路就到，逛完再往塔佩門走。" },
@@ -211,12 +211,13 @@ window.TRIP = {
       { t: "18:00", cat: "market", name: "週日夜市或其他餐廳", area: "古城東邊", q: "Sunday Walking Street Chiang Mai", maps: [["週日夜市", "Sunday Walking Street Chiang Mai"], ["Ekachan", "Ekachan The Wisdom of Ethnic Thai Cuisine"], ["HIDELAND 燒烤", "Hideland Chiang Mai"], ["Roti Pa Dae", "Roti Pa Dae"]], note: "週日夜市從塔佩門開始，邊走邊吃。想坐下來吃：Ekachan（米其林推薦泰菜，建議先預約）或 HIDELAND 屋頂燒烤。甜點可以加 Roti Pa Dae 煎餅。" },
       { t: "22:30", cat: "move", name: "Vina、Puc 出發去機場", note: "FD242 是 1/18 01:40 起飛。住宿可以免費送機一次。", only: ["vina", "puc"] }
     ]},
-    { date: "2027-01-18", title: "市區閒晃", stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
+    { date: "2027-01-18", title: "跟里長閒晃或自由安排", stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
       { t: "11:00", cat: "stay", name: "Ma Vieng 退房，行李寄放到 Hi Chiangmai Hotel", maps: [["Ma Vieng", "https://maps.app.goo.gl/vcDNW1n1esMg5JV97"], ["Hi Chiangmai Hotel", "Hi Chiangmai Hotel"]] },
       { t: "11:15", cat: "food", name: "Gopuek Godum 四色吐司早午餐", area: "古城西北", q: "Gopuek Godum Chiangmai", note: "07:30–14:00，週二休息。搭車約 10 分鐘。" },
+      { t: "12:00", cat: "cafe", name: "若提早退房，可到野餐咖啡廳 Early Owls", area: "古城北邊", q: "Early Owls", maps: [["Early Owls", "https://maps.app.goo.gl/imHw6k9eUpKYpCGTA"]], note: "12:00–14:00 之間，有草地可以野餐、做瑜伽。" },
       { t: "12:30", cat: "shop", name: "逛尼曼：One Nimman、服飾店、咖啡", area: "尼曼區", q: "One Nimman" },
       { t: "15:30", cat: "temple", name: "來康寺 Wat Phra That Doi Kham", area: "西南山上", q: "Wat Phra That Doi Kham", note: "車程約 30 分鐘，傍晚看夕陽和市景，免門票。" },
-      { t: "17:45", cat: "market", name: "清邁大學後門夜市 Lang Mor", area: "清大西邊", q: "Lang Mor Night Market", maps: [["Lang Mor 夜市", "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"]], note: "是後門夜市，不要跑到前門的 Kad Na Mor。必吃：大 7-Eleven 正對面的爆辣打拋飯（不要輕易點特辣），附近攤位的龍眼冰。" },
+      { t: "18:00", cat: "market", name: "清邁大學後門夜市 Lang Mor", area: "清大西邊", q: "Lang Mor Night Market", maps: [["Lang Mor 夜市", "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"]], note: "是後門夜市，不要跑到前門的 Kad Na Mor。必吃：大 7-Eleven 正對面的爆辣打拋飯（不要輕易點特辣），附近攤位的龍眼冰。" },
       { t: "21:30", cat: "move", name: "Luna 出發去機場", note: "FD242 是 1/19 00:20 起飛。", only: ["luna"] }
     ]},
     { date: "2027-01-19", title: "自由安排", stay: "Home Chiangmai Hotel（Kana、Ella）", wx: "cnx", items: [
@@ -253,6 +254,7 @@ window.TRIP = {
     ["古城內", "200 Vigie Sist Cafe", "甜點", "紅蘿蔔蛋糕", null, "https://maps.app.goo.gl/2Sshc435c8QdZaVs9"],
     ["古城內", "Ziri Massage and Spa", "按摩", ""],
     ["古城內", "Sense Garden Massage & Spa", "按摩", "Arak Rd"],
+    ["古城內", "Fern Forest Cafe", "咖啡", "古城西北角，綠意很多的花園咖啡廳", null, "https://maps.app.goo.gl/yrWKzfvsd9H6U2Kc6"],
     ["古城東邊／昌孟／河邊", "GRAPH Thapae", "咖啡", "Tha Phae Rd"],
     ["古城東邊／昌孟／河邊", "Roti Pa Dae", "甜點", "晚間攤位，常排隊"],
     ["古城東邊／昌孟／河邊", "Guay Jub Chang Moi Tat Mai", "美食", "昌孟"],
@@ -267,17 +269,19 @@ window.TRIP = {
     ["古城東邊／昌孟／河邊", "Kuaytiaw 3 Baht", "美食", "三泰銖船麵，08:00–17:00"],
     ["古城東邊／昌孟／河邊", "Mainiji Everyday Craft Shop", "購物", "選物"],
     ["古城東邊／昌孟／河邊", "Lulu學姊爆紅衣服店（H.chinda design）", "購物", "服飾，49 Tha Phae Road", null, "https://maps.app.goo.gl/p3JBTZJgMTvo7TaS8"],
-    ["古城東邊／昌孟／河邊", "The Baristro Coffee Roaster", "咖啡", "河邊北段"],
+    ["古城東邊／昌孟／河邊", "The Baristro Coffee Roaster", "咖啡", "河邊北段", null, "https://maps.app.goo.gl/WnaEcnGd4HpczFoYA"],
     ["古城東邊／昌孟／河邊", "Mee An Ja Kin Cafe", "美食", "河邊"],
     ["古城南邊", "Wua Lai Walking Street", "市集", "只有週六晚上"],
     ["古城南邊", "Mae Kha Canal", "景點", "傍晚去"],
     ["古城南邊", "THREE CHIANG MAI", "咖啡", "Thipanet Rd"],
     ["古城南邊", "Guu Luscious Roti & Tea", "甜點", "Chang Lo Rd"],
     ["古城南邊", "Minimal Coffee The Backyard Mahidol", "咖啡", ""],
+    ["古城南邊", "Nai To Congee Shop", "美食", "炒粿條、燉雞爪、打拋豬飯；古城東南角外"],
     ["古城北邊／Santitham", "Huen Muan Jai", "美食", "米其林泰北菜", [3]],
     ["古城北邊／Santitham", "Khao Soi Maesai", "美食", "米其林泰北咖哩麵", [0]],
     ["古城北邊／Santitham", "So good coffee & smoothie", "咖啡", "Khao Soi Maesai 旁"],
     ["古城北邊／Santitham", "Mooyim JimJum Hotpot Restaurant", "美食", "泰北小陶鍋宵夜，17:00–03:00"],
+    ["古城北邊／Santitham", "Mooyim JimJum 二店（SoGrill）", "美食", "同一家小陶鍋的二店", null, "https://maps.app.goo.gl/SAgeCoA373dzHRVp7"],
     ["古城北邊／Santitham", "Gopuek Godum Chiangmai", "早午餐", "四色吐司，07:30–14:00", [2]],
     ["古城北邊／Santitham", "Chew", "美食", "Gopuek 附近"],
     ["古城北邊／Santitham", "Nails.roomm", "美甲", "Wieng Bua Rd，離 Ma Vieng 步行約 6 分鐘"],
@@ -302,23 +306,24 @@ window.TRIP = {
     ["尼曼區", "Tangerine6391（Fah Thai 泰發）", "購物", "客製草編鞋／涼鞋", null, "https://maps.app.goo.gl/EXzru1r5JkhAeXXy8"],
     ["尼曼區", "Yoga With Ping", "瑜伽", "Siri Mangkalajarn Rd"],
     ["尼曼區", "Annie Bliss Yoga", "瑜伽", "Siri Mangkalajarn Rd"],
-    ["清大／素帖西邊", "Baan Kang Wat", "景點", "藝術村 10:00–18:00", [1]],
-    ["清大／素帖西邊", "Wat Umong", "寺廟", "悟孟寺，免門票"],
-    ["清大／素帖西邊", "No.39 Cafe", "咖啡", ""],
-    ["清大／素帖西邊", "Blue Coffee at Agriculture CMU", "咖啡", "清邁大學農學院裡，07:30–18:00"],
-    ["清大／素帖西邊", "Lang Mor 夜市：爆辣打拋飯", "美食", "清大後門夜市，大 7-Eleven 正對面的攤位", null, "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"],
-    ["清大／素帖西邊", "Lang Mor 夜市：龍眼冰", "甜點", "清大後門夜市，離打拋飯攤不遠", null, "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"],
-    ["清大／素帖西邊", "Yook Samai", "美食", "藝術村旁"],
-    ["清大／素帖西邊", "Obchoei Original Homemade", "甜點", "藝術村旁"],
-    ["清大／素帖西邊", "ENOUGH FOR LIFE", "咖啡", ""],
-    ["清大／素帖西邊", "Toast n' Cups", "咖啡", "Huay Kaew Rd"],
-    ["清大／素帖西邊", "Paper Spoon", "咖啡", "Suthep Rd"],
-    ["清大／素帖西邊", "Khaomao Khaofang", "美食", "黑森林餐廳"],
+    ["清大", "Blue Coffee at Agriculture CMU", "咖啡", "清邁大學農學院裡，07:30–18:00"],
+    ["清大", "Lang Mor 夜市：爆辣打拋飯", "美食", "清大後門夜市，大 7-Eleven 正對面的攤位", null, "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"],
+    ["清大", "Lang Mor 夜市：龍眼冰", "甜點", "清大後門夜市，離打拋飯攤不遠", null, "https://maps.app.goo.gl/WdzMtJcUhFw5vcjP8"],
+    ["清大", "Toast n' Cups", "咖啡", "Huay Kaew Rd"],
+    ["藝術村／悟孟寺", "Baan Kang Wat", "景點", "藝術村 10:00–18:00", [1]],
+    ["藝術村／悟孟寺", "Wat Umong", "寺廟", "悟孟寺，免門票"],
+    ["藝術村／悟孟寺", "No.39 Cafe", "咖啡", ""],
+    ["藝術村／悟孟寺", "Yook Samai", "美食", "藝術村旁"],
+    ["藝術村／悟孟寺", "Obchoei Original Homemade", "甜點", "藝術村旁"],
+    ["藝術村／悟孟寺", "ENOUGH FOR LIFE", "咖啡", ""],
+    ["藝術村／悟孟寺", "Paper Spoon", "咖啡", "Suthep Rd"],
+    ["藝術村／悟孟寺", "Khao Ngai Breakfast and Brunch", "早午餐", "開放式、像後院的泰北早餐店", null, "https://maps.app.goo.gl/qNsUYYr8bNxn3SXu5"],
     ["素帖山", "Wat Phra That Doi Suthep", "寺廟", "雙龍寺"],
     ["東郊", "Mae Kampong", "景點", "湄康蓬山村，要包車"],
     ["西南郊", "Wat Phra That Doi Kham", "寺廟", "來康寺，看夕陽"],
     ["西南郊", "Elefin Farm & Cafe", "咖啡", "遠郊，要包車半天以上"],
     ["西南郊", "Layla Yoga Garden", "瑜伽", "Mae Hia，要搭車"],
+    ["西南郊", "Khaomao Khaofang", "美食", "黑森林餐廳，在 Hang Dong，要搭車"],
     ["北郊／Mae Rim", "Pongyang Jungle Coaster & Zipline", "體驗", "溜索＋叢林過山車，市區車程約 1 小時"],
   ],
 

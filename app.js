@@ -414,6 +414,44 @@
     const shared = (T.api && store.get("code", "") ? acct().places : []).map(x => [x.area || "大家加的點", x.name, x.cat || "其他", x.note, null, okUrl(x.url), { id: x.id, by: x.by, mine: x.by === me }]);
     return [...T.guide, ...mine, ...shared];
   }
+  // 清邁手繪示意圖：位置照經緯度換算（經度 98.915–99.025、緯度 18.745–18.815），點區域名稱就篩選指南
+  function guideMap(sel) {
+    // 住宿：只畫這個人住到的（象山民宿不在地圖範圍）；北門外三間很近，共用一個位置
+    const SPOT = { "Hi Chiangmai Hotel": ["n", "Hi Chiangmai"], "Ma Vieng Chiang Mai": ["n", "Ma Vieng"], "Home Chiang Mai Hotel": ["n", "Home Chiangmai"], "Eleven Pillar Site Chiangmai": ["c", "Eleven Pillar"] };
+    const p = person(), mine = [...new Set(T.hotels.filter(h => SPOT[h.name] && (!p || h.who.includes(p.id))).map(h => h.name))];
+    const names = k => mine.filter(n => SPOT[n][0] === k).map(n => SPOT[n][1]);
+    const house = (x, y) => `<g class="ghouse"><path d="M${x - 6.5} ${y - 4} L${x} ${y - 10} L${x + 6.5} ${y - 4}Z"/><rect x="${x - 4.8}" y="${y - 4.5}" width="9.6" height="7.5"/><rect x="${x - 1.4}" y="${y - 1.5}" width="2.8" height="4.5" fill="#fbf8f2"/></g>`;
+    const nN = names("n"), nC = names("c");
+    // 一間一列，從房子旁邊往下排
+    const north = nN.length ? house(222, 48) + nN.map((n, i) => `<text x="230" y="${47 - (nN.length - 1) * 3.5 + i * 8}" class="gh">${n}</text>`).join("") : "";
+    const center = nC.length ? house(231, 102) + `<text x="231" y="114" class="gh" text-anchor="middle">${nC.join("・")}</text>` : "";
+    const zone = (a, x, y, w, l) => `<g class="gz${sel === a ? " on" : ""}" data-g="area" data-val="${esc(a)}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="18" rx="9"/><text x="${x}" y="${y + 3.6}">${l}</text></g>`;
+    return `<svg class="gmap" viewBox="0 0 360 250" role="img" aria-label="清邁地圖"><defs><filter id="gmh"><feTurbulence baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></defs><g filter="url(#gmh)">
+      <rect width="360" height="250" fill="#e4eaec"/>
+      <path d="M0 0 H70 C58 30 72 52 60 80 C50 110 64 150 40 190 C30 210 20 230 0 240Z" fill="#c9d3c8"/>
+      <path d="M8 60 L30 28 L52 62Z M30 70 L48 44 L66 76Z" fill="#a8b8a6" stroke="#6e7f6c" stroke-width="1.2"/>
+      <path d="M290 0 C284 40 292 70 282 100 C274 130 284 170 276 210 C272 228 274 240 272 250" fill="none" stroke="#9fb8c8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M206 68 H257 V121 H206Z" fill="#d6e2e8" stroke="#4f7a96" stroke-width="3.5"/>
+      <path d="M164 126 L164 214" stroke="#807268" stroke-width="5" stroke-linecap="round"/>
+    </g>
+      <text x="354" y="12" class="gt" text-anchor="end">濱河 Ping River</text>
+      <text x="6" y="98" class="gt">素帖山</text>
+      ${zone("古城內", 231, 80, 40, "古城")}
+      ${zone("古城北邊／Santitham", 206, 22, 60, "古城北邊")}
+      ${zone("尼曼區", 172, 60, 48, "尼曼區")}
+      ${zone("清大", 116, 56, 58, "清邁大學")}
+      ${zone("藝術村／悟孟寺", 114, 128, 70, "藝術村・悟孟寺")}
+      ${zone("素帖山", 40, 118, 48, "素帖山寺")}
+      ${zone("古城東邊／昌孟／河邊", 300, 78, 60, "昌孟・河邊")}
+      ${zone("古城南邊", 231, 140, 60, "古城南邊")}
+      ${zone("西南郊", 70, 222, 52, "西南郊")}
+      ${zone("東郊", 330, 160, 44, "東郊 →")}
+      ${zone("北郊／Mae Rim", 128, 16, 80, "↑ 北郊 Mae Rim")}
+      ${north}${center}
+      <text x="171" y="174" class="gt">✈ 清邁機場</text>
+      <text x="354" y="244" class="gnote" text-anchor="end">＊示意圖，看大致方位用</text>
+    </svg>`;
+  }
   function renderGuide() {
     const n = nowCnx(), all = guideAll();
     if (!gState.day) gState.day = dayOf(n.date) ? n.date : "2027-01-18";
@@ -425,7 +463,7 @@
     const chip = (arr, key) => `<div class="chips">${arr.map(a => `<button data-g="${key}" data-val="${esc(a)}" class="${gState[key] === a ? "sel" : ""}">${esc(a)}</button>`).join("")}</div>`;
     let html = `<h2>自由活動指南</h2><p class="muted">P人也可以依區域找吃、找玩。選日期之後，那天公休的店會變淡。</p>`;
     html += `<div class="chips">${T.days.filter(d => presence(person(), d.date) === "in").map(d => `<button data-g="day" data-val="${d.date}" class="${gState.day === d.date ? "sel" : ""}">${md(d.date)} 週${wk(d.date)}</button>`).join("")}</div>`;
-    html += chip(areas, "area") + chip(cats, "cat");
+    html += guideMap(gState.area) + chip(areas, "area") + chip(cats, "cat");
     html += `<div class="chips"><button data-g="fav" data-val="1" class="${gState.fav ? "sel" : ""}">♥ 只看我想去的</button></div>`;
     const groups = {};
     list.forEach(g => (groups[g[0]] = groups[g[0]] || []).push(g));
