@@ -493,6 +493,11 @@
     if (T.api && code && p) {
       $("#pForm").innerHTML = `<p class="muted">讀取中…</p>`;
       try { const j = await api({ a: "resolve", k: code, me: p.id, url }); if (j.ok) place = j.place; } catch {}
+      // Google 有時把門牌放前面（「99/1, 99/2 Central Chiangmai, …」），店名只剩門牌時往後找有文字的那段
+      if (place && !/[^\d\s\/\-,.]/.test(place.name || "")) {
+        const hit = (place.addr || "").split(",").map(x => x.trim().replace(/^[\d\/\-\s]+/, "")).find(x => /[A-Za-z\u0E00-\u0E7F\u4E00-\u9FFF]/.test(x));
+        if (hit) place = { ...place, name: hit };
+      }
     }
     const areas = [...new Set(T.guide.map(g => g[0])), "大家加的點"], cats = [...new Set(T.guide.map(g => g[2])), "其他"];
     const canShare = T.api && code && p;
@@ -638,7 +643,9 @@
     } catch { syncErr = "沒有連上網路，記的帳先存在手機，有網路會自動上傳。"; }
     syncing = false;
     if (!syncErr && queue().length) setTimeout(sync, 500); // 同步時又排進來的（例如補傳的代號），馬上再送
-    if (cur === "money") renderAcct(); else if (cur === "guide") renderGuide();
+    // 指南：正在填「加我的點」就先不重畫（不然表單會被清掉、畫面跳走）；重畫時保留捲動位置
+    const busyGuide = cur === "guide" && ($("#pForm")?.innerHTML.trim() || document.activeElement?.closest?.("#addPlace"));
+    if (cur === "money") renderAcct(); else if (cur === "guide" && !busyGuide) { const y = window.scrollY; renderGuide(); window.scrollTo(0, y); }
     else if (cur === "home" && !(document.activeElement && document.activeElement.matches("input"))) renderHome(); // 同組的人填的代號、上傳的機票
   }
   // 泰銖和台幣分開結算，不用換匯率
