@@ -1,5 +1,5 @@
 // 離線快取：改了網頁就把版本號加 1，大家下次連網打開會自動更新
-const V = "cm-v96";
+const V = "cm-v97";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "gift-example.jpg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== "cm-fonts").map(k => caches.delete(k))))); self.clients.claim(); });
