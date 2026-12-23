@@ -4,6 +4,7 @@
   --paper: #fbf8f2;      /* 卡片 */
   --sky: #b9c8ce;        /* 灰藍色塊 */
   --sky-lt: #e4eaec;
+  --blue: #4f7a96;       /* 灰藍深色：行程日期選中 */
   --blush: #efe7dc;      /* 標籤 */
   --accent: #6e3b2a;     /* 可可棕：主要按鈕、選中 */
   --accent-dk: #3f312b;  /* 標題、強調字 */
@@ -77,8 +78,8 @@ h2:first-child { margin-top: 4px; }
 .days button { flex: 0 0 auto; scroll-snap-align: start; width: 70px; border: 1px solid var(--line); background: var(--paper); border-radius: 14px; padding: 8px 0; text-align: center; }
 .days button small { display: block; font-size: .7rem; color: var(--soft); }
 .days button b { display: block; font-family: var(--mono); font-size: 1.05rem; }
-.days button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
-.days button.sel small { color: #e6f0e0; }
+.days button.sel { background: var(--blue); color: #fff; border-color: var(--blue); }
+.days button.sel small { color: #e4eaec; }
 .days button.away { opacity: .4; }
 .dayhead h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.25rem; }
 .tag { display: inline-block; font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--blush); color: var(--accent-dk); margin: 4px 6px 0 0; }
@@ -104,7 +105,7 @@ h2:first-child { margin-top: 4px; }
 .sheet.on { transform: none; visibility: visible; }
 .sheet-bg.on { display: block; }
 .sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--blue); background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; }
 .btn.ghost { background: var(--paper); color: var(--accent-dk); }
 
 /* 指南 */
@@ -112,14 +113,14 @@ h2:first-child { margin-top: 4px; }
 .chips button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: .88rem; min-height: 36px; }
 .chips.wrap { flex-wrap: wrap; overflow: visible; }
 select.fsel { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; background: var(--paper); color: var(--ink); }
-.chips button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chips button.sel { background: var(--blue); color: #fff; border-color: var(--blue); }
 .place { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .place:last-child { border-bottom: 0; }
 .place .info { flex: 1; min-width: 0; }
 .place .info b { display: block; }
 .place.closed { opacity: .45; }
 .place .heart { border: 0; background: none; font-size: 1.3rem; width: 44px; height: 44px; color: var(--wine); }
-.place .go { border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 0 10px; min-height: 36px; text-decoration: none; color: var(--accent-dk); font-size: .85rem; display: inline-flex; align-items: center; }
+.place .go { border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 0 10px; min-height: 36px; text-decoration: none; color: var(--blue); font-size: .85rem; display: inline-flex; align-items: center; }
 
 /* 匯率 */
 .money label { display: block; font-size: .85rem; color: var(--soft); margin-bottom: 4px; }
@@ -131,7 +132,7 @@ select.fsel { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--l
 /* 清單 */
 .check { display: flex; align-items: center; gap: 12px; min-height: 46px; border-bottom: 1px dashed var(--line); cursor: pointer; }
 .check:last-child { border-bottom: 0; }
-.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+.check input { width: 22px; height: 22px; accent-color: var(--blue); flex: 0 0 auto; }
 .check.done span { color: var(--soft); text-decoration: line-through; }
 .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
 .bar i { display: block; height: 100%; background: var(--accent); }
@@ -212,15 +213,15 @@ button.tag { border: 0; cursor: pointer; font-family: inherit; }
 .quick button .hi { width: 26px; height: 26px; display: block; margin-bottom: 6px; color: var(--accent-dk); }
 
 /* 文字標題用深棕，主要按鈕酒紅、次要按鈕深棕框 */
-.btn.ghost { border-color: var(--ink); color: var(--ink); }
+.btn.ghost { border-color: var(--blue); color: var(--blue); }
 .tabs { background: var(--paper); }
 .tabs button.on { color: var(--accent); }
 .tabs button.on .hi .hf { fill: var(--peach); }
 .hero { background: var(--paper); }
 .tag { background: var(--blush); color: var(--ink); }
 .tag.me { background: #f2e8cf; }
-.chips button.sel { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.item.done .chk { background: var(--accent); border-color: var(--accent); }
+.chips button.sel { background: var(--blue); border-color: var(--blue); color: #fff; }
+.item.done .chk { background: var(--blue); border-color: var(--blue); }
 /* 行程分類小圖 */
 .ci { width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#handi); }
 .item .ic .ci { width: 19px; height: 19px; }
@@ -265,7 +266,7 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .totop.on { opacity: 1; pointer-events: auto; transform: none; }
 .totop svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 900px) { .totop { bottom: 24px; right: 24px; } }
-.gift input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+.gift input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--blue); flex: 0 0 auto; }
 .gift img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; cursor: zoom-in; }
 .gift.done .info, .gift.done img { opacity: .5; }
 .gift.done .info b { text-decoration: line-through; }

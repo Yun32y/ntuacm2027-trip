@@ -156,7 +156,7 @@
   // 今天路線：前一晚的飯店 → 當天有地點的行程 → 今晚的飯店，用 Google 地圖一次開（最多 10 站）
   function routeUrl(day, p) {
     if (!p || presence(p, day.date) !== "in") return "";
-    const stop = h => h ? (h.map ? h.addr : h.q) : null, city = day.wx === "cnx" ? " Chiang Mai" : "";
+    const stop = h => h ? (h.route || (h.map ? h.addr : h.q)) : null, city = day.wx === "cnx" ? " Chiang Mai" : "";
     const pts = [stop(hotelOn(p, addDays(day.date, -1))),
       ...itemsFor(day, p).filter(it => visible(it, p) && it.q && !store.get("hidden", {})[day.date + "|" + it.t + "|" + it.name]).map(it => /chiang ?mai/i.test(it.q) ? it.q : it.q + city),
       stop(hotelOn(p, day.date))].filter(Boolean).filter((x, i, a) => x !== a[i - 1]).slice(0, 10);
@@ -337,7 +337,7 @@
     const day = dayOf(selDay), pres = presence(p, selDay);
     let html = `<div class="days" id="strip">${strip}</div>`;
     html += `<div class="card dayhead"><h3>${esc(day.title)}</h3>${hotelOn(p, day.date) ? `<button class="tag" data-hotel="${T.hotels.indexOf(hotelOn(p, day.date))}">${ICON.stay} 今晚住 ${esc(day.stay || hotelOn(p, day.date).name)} ›</button>` : day.stay ? `<span class="tag">今晚住 ${esc(day.stay)}</span>` : ""}`;
-    html += `<div id="dayWx" style="margin-top:10px" class="muted">天氣載入中…</div>${routeUrl(day, p) ? `<a class="btn ghost" style="width:100%;margin-top:10px" href="${routeUrl(day, p)}" target="_blank" rel="noopener">${ICON.sight} 今天路線</a>` : ""}</div>`;
+    html += `<div id="dayWx" style="margin-top:10px" class="muted">天氣載入中…</div>${routeUrl(day, p) ? `<a class="btn ghost" style="width:100%;margin-top:10px" href="${routeUrl(day, p)}" target="_blank" rel="noopener">${ICON.sight} 今天 Google Map 路線</a>` : ""}</div>`;
     if (hasTemple(day, p) && pres === "in") html += `<div class="card alert"><b>🛕 今天有寺廟</b><br>${TEMPLE_RULE}</div>`;
     // 「我不去」：自己隱藏的原本行程（只存手機，鍵：日期|時間|名稱）
     const hid = store.get("hidden", {}), hk = it => day.date + "|" + it.t + "|" + it.name;

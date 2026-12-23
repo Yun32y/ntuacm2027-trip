@@ -131,7 +131,9 @@ window.TRIP = {
       note: "Airbnb 獨棟房屋（Artisan Lanna House 12 號），房東 Katie。請按「地圖」，會指到正確位置",
       vouchers: [{ key: "mavieng-0115" }],
       inout: "入住 15:00 起／退房 11:00 前", how: "象山團 1/15 18:30 送回清邁，請司機直接送到這裡（給司機看地址）",
-      addr: "House no. 12 Artisan Lanna House, 12 Hussadhisawee Soi 3, Chang Phueak, Mueang Chiang Mai, Chiang Mai 50300", tel: "+66 96 695 6197", map: "https://maps.app.goo.gl/vcDNW1n1esMg5JV97" },
+      addr: "House no. 12 Artisan Lanna House, 12 Hussadhisawee Soi 3, Chang Phueak, Mueang Chiang Mai, Chiang Mai 50300", tel: "+66 96 695 6197", map: "https://maps.app.goo.gl/vcDNW1n1esMg5JV97",
+      // 今天路線用的地址（Kana 2026-12-23 給的地圖連結 https://maps.app.goo.gl/nV8m7why2Nsu29ah8）
+      route: "Ma Vieng Chiang Mai, 12 Hussadhisawee Rd, Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300" },
     { name: "Hi Chiangmai Hotel", nights: ["2027-01-18", "2027-01-19"], who: ["kana", "ella", "alan", "yitta", "13"],
       note: "不含早餐；Luna 只寄放行李",
       vouchers: [{ key: "hi-0118" }],
@@ -189,7 +191,7 @@ window.TRIP = {
       { t: "11:45", cat: "food", name: "午餐：Lanmaihom 自助餐", note: "含在團費內" },
       { t: "13:00", cat: "temple", name: "清萊白廟 Wat Rong Khun", q: "Wat Rong Khun" },
       { t: "16:30", cat: "cafe", name: "Rock n' River 溪流咖啡廳", note: "飲品自費" },
-      { t: "18:30", cat: "stay", name: "回到清邁：Ma Vieng Chiang Mai", area: "古城北邊", q: "Ma Vieng Chiang Mai", note: "導遊和司機的小費是每人 300 泰銖 × 2 天，不含在團費內。" },
+      { t: "18:30", cat: "stay", name: "回到清邁：Ma Vieng Chiang Mai", area: "古城北邊", q: "Ma Vieng Chiang Mai, 12 Hussadhisawee Rd, Chang Phueak, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50300", note: "導遊和司機的小費是每人 300 泰銖 × 2 天，不含在團費內。" },
       { t: "晚餐", cat: "food", name: "Huen Muan Jai，或搭車去尼曼 KaPaO", area: "古城北邊／尼曼", q: "Huen Muan Jai", maps: [["Huen Muan Jai", "Huen Muan Jai"], ["KaPaO", "KaPaO Thai Kaprao Stir-fried Nimman"]], note: "還有體力的話，可以逛尼曼 Soi 6 的週五夜市。" }
     ]},
     { date: "2027-01-16", title: "包車一日遊：南郊", group: true, stay: "Ma Vieng Chiang Mai", wx: "cnx", items: [
