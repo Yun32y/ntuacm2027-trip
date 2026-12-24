@@ -2,7 +2,8 @@
   const T = window.TRIP;
   const $ = (s, r = document) => r.querySelector(s);
   // 文字裡的網址變成連結（「參考影片：網址」顯示成「參考影片」）
-  const lnk = s => esc(s).replace(/(參考影片：)?(https:\/\/[^\s，。）]+)/g, (m, v, u) => `<a href="${u}" target="_blank" rel="noopener">${v ? "參考影片" : "連結"}</a>`);
+  const linkify = h => h.replace(/(參考影片：)?(https:\/\/[^\s，。）<]+)/g, (m, v, u) => `<a href="${u}" target="_blank" rel="noopener">${v ? "參考影片" : "連結"}</a>`);
+  const lnk = s => linkify(esc(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
     get: (k, d) => { try { const v = localStorage.getItem("cm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -354,7 +355,7 @@
       const mine = it.mine || (it.only && p && it.only.includes(p.id));
       const dim = !visible(it, p) || (pres !== "in" && !it.mine), ok = can(it) && done[dk(it)];
       return `<div class="item ${dim ? "dim" : ""} ${mine ? "mine" : ""} ${ok ? "done" : ""}"><div class="t">${esc(it.t)}</div><div class="ic c-${it.cat}">${ICON[it.cat] || "•"}</div>
-        <button class="body" data-item="${i}"><b>${esc(it.name)}</b>${it.area ? `<span class="area">${esc(it.area)}</span>` : ""}${notes[dk(it)] ? `<span class="nsnip">📝 ${esc(notes[dk(it)].length > 30 ? notes[dk(it)].slice(0, 30) + "…" : notes[dk(it)])}</span>` : ""}</button>
+        <button class="body" data-item="${i}"><b>${esc(it.name)}</b>${it.area ? `<span class="area">${esc(it.area)}</span>` : ""}${it.memo ? `<span class="memo">${esc(it.memo)}</span>` : ""}${notes[dk(it)] ? `<span class="nsnip">📝 ${esc(notes[dk(it)].length > 30 ? notes[dk(it)].slice(0, 30) + "…" : notes[dk(it)])}</span>` : ""}</button>
         ${can(it) ? `<button class="chk" data-done="${esc(dk(it))}" aria-label="完成">${ok ? "✓" : ""}</button>` : "<span></span>"}</div>`;
     }).join("") + `</div>`;
     if (hidden.length) html += `<details class="hid"><summary class="muted">已隱藏 ${hidden.length} 項</summary>${hidden.map(it => `<div class="place"><div class="info">${esc(it.t)}　${esc(it.name)}</div><button class="btn ghost" data-unhide="${esc(hk(it))}" style="min-height:32px;padding:0 12px">拿回來</button></div>`).join("")}</details>`;
@@ -615,14 +616,14 @@
   store.onSet = k => {
     if (pApplying || !PSYNC.includes(k)) return;
     localStorage.setItem("cm.pt", JSON.stringify(Date.now())); localStorage.setItem("cm.pdirty", "1");
-    clearTimeout(pTimer); pTimer = setTimeout(pushPersonal, 2000);
+    clearTimeout(pTimer); pTimer = setTimeout(pushPersonal, 1000);
   };
   function personalPack() { const o = {}; PSYNC.forEach(k => { o[k] = store.get(k, null); }); return JSON.stringify(o); }
   async function pushPersonal() {
     const p = person(), code = store.get("code", "");
     if (!T.api || !code || !p || !store.get("pinit", 0) || !navigator.onLine) return;
     try {
-      const res = await fetch(T.api, { method: "POST", body: JSON.stringify({ k: code, me: p.id, kind: "personal", data: personalPack(), t: store.get("pt", Date.now()) }) });
+      const res = await fetch(T.api, { method: "POST", keepalive: true, body: JSON.stringify({ k: code, me: p.id, kind: "personal", data: personalPack(), t: store.get("pt", Date.now()) }) });
       const j = await res.json();
       if (j.ok) localStorage.removeItem("cm.pdirty");
     } catch {}
@@ -653,6 +654,9 @@
     if (store.get("pdirty", 0)) pushPersonal();
     return changed;
   }
+  // 切到別的 App 或關掉網頁時，還沒上傳的個人資料馬上送出
+  document.addEventListener("visibilitychange", () => { if (document.hidden && store.get("pdirty", 0)) { clearTimeout(pTimer); pushPersonal(); } });
+  window.addEventListener("pagehide", () => { if (store.get("pdirty", 0)) pushPersonal(); });
   async function sync() {
     const p = person(), code = store.get("code", "");
     if (!T.api || !code || !p || syncing || !navigator.onLine) return;
@@ -862,7 +866,7 @@
     let html = `<h2 id="${id === "prepDone" ? "prep" : "lug"}">${title}</h2><div class="card"><div class="muted">完成 ${cnt}/${keys.length}</div><div class="bar"><i style="width:${keys.length ? cnt / keys.length * 100 : 0}%"></i></div>`;
     const grp = [...groups.map(g => ({ name: g.when || g.g, items: g.items, tdac: g.tdac, note: g.note })), ...(extra.length ? [{ name: "自己加的", items: extra }] : [])];
     html += grp.map(g => (g.name ? `<h4 style="margin:14px 0 2px">${esc(g.name)}${g.tdac && person() ? `<span class="tag me">${md(addDays(person().arr.date, -3))} 起可以填</span>` : ""}</h4>${g.note ? `<div class="muted" style="font-size:.82rem;margin-bottom:2px">（${esc(g.note)}）</div>` : ""}` : "") +
-      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${paren(lnk(t))}</span></label>`; }).join("")).join("");
+      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${linkify(paren(esc(t)))}</span></label>`; }).join("")).join("");
     html += `<div class="addrow"><input id="add-${id}" placeholder="自己加一項"><button class="btn" data-add="${id}" data-extra="${extraKey}">加入</button></div></div>`;
     return html;
   }

@@ -209,7 +209,7 @@ window.TRIP = {
       { t: "15:00", cat: "shop", name: "瓦洛洛市場買伴手禮、藤編一條街", area: "古城東邊", q: "Warorot Market", maps: [["瓦洛洛市場", "Warorot Market"], ["藤編一條街", "Chang Moi Rattan Street"]], note: "兩個地方走路就到，逛完再往塔佩門走。" },
       { t: "17:00", cat: "temple", name: "塔佩門、柴迪隆寺 Wat Chedi Luang", area: "古城內", q: "Wat Chedi Luang", maps: [["塔佩門", "Tha Phae Gate"], ["柴迪隆寺", "Wat Chedi Luang"]], note: "外國人門票約 50 泰銖。" },
       { t: "18:00", cat: "market", name: "週日夜市或其他餐廳", area: "古城東邊", q: "Sunday Walking Street Chiang Mai", maps: [["週日夜市", "Sunday Walking Street Chiang Mai"], ["Ekachan", "Ekachan The Wisdom of Ethnic Thai Cuisine"], ["HIDELAND 燒烤", "Hideland Chiang Mai"], ["Roti Pa Dae", "Roti Pa Dae"]], note: "週日夜市從塔佩門開始，邊走邊吃。想坐下來吃：Ekachan（米其林推薦泰菜，建議先預約）或 HIDELAND 屋頂燒烤。甜點可以加 Roti Pa Dae 煎餅。" },
-      { t: "22:30", cat: "move", name: "Vina、Puc 出發去機場", note: "FD242 是 1/18 01:40 起飛。住宿可以免費送機一次。", only: ["vina", "puc"] }
+      { t: "22:30", cat: "move", name: "Vina、Puc 出發去機場", memo: "住宿可以免費送機一次", note: "FD242 是 1/18 01:40 起飛。", only: ["vina", "puc"] }
     ]},
     { date: "2027-01-18", title: "跟里長閒晃或自由安排", stay: "Hi Chiangmai Hotel（不含早餐）", wx: "cnx", items: [
       { t: "11:00", cat: "stay", name: "Ma Vieng 退房，行李寄放到 Hi Chiangmai Hotel", maps: [["Ma Vieng", "https://maps.app.goo.gl/vcDNW1n1esMg5JV97"], ["Hi Chiangmai Hotel", "Hi Chiangmai Hotel"]] },
@@ -334,9 +334,8 @@ window.TRIP = {
 
   prep: [
     { when: "", items: ["旅平險／不便險", "確認護照效期還有 6 個月以上", "免簽：台灣護照每次最多 30 天（2026/9/15 起），這趟不用辦簽證", "入境時移民官可能抽查現金：每人準備 2 萬泰銖或等值的台幣、外幣",
-      "台灣換泰銖（少量就好，約 1,000～2,000 泰銖搭車、小費用，1/13請提早到的團員協助在清邁換大額）", "泰國有小費文化，準備一些 20、100 泰銖小鈔（參考行情按摩約 50–100、飯店行李每件約 20、餐廳沒收服務費可留 20–50，不強制給，給多少可以看服務滿不滿意。）", "網路：eSIM、SIM 卡或漫遊", "下載 Grab或Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
-    { when: "抵達前 3 天內", items: ["填 TDAC 數位入境卡（免費，每個人都要分開填，存好 QR Code）"], tdac: true },
-    { when: "回程", items: ["買滿退稅門檻的話，先到機場退稅櫃台辦理再 check in"] }
+      "台灣換泰銖（少量就好，約 1,000～2,000 泰銖搭車、小費用，1/13請提早到的團員協助在清邁換大額）", "泰國有小費文化，準備一些 20、100 泰銖小鈔（參考行情按摩約 50–100、飯店行李每件約 20、餐廳沒收服務費可留 20–50，不強制給，給多少可以看服務滿不滿意。）", "網路：eSIM、SIM 卡或漫遊", "下載 Grab或Bolt（機場接送視需求，人多可以考慮，參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i）"] },
+    { when: "抵達前 3 天內", items: ["填 TDAC 數位入境卡（免費，每個人都要分開填，存好 QR Code）"], tdac: true }
   ],
 
   luggage: [

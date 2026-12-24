@@ -289,3 +289,4 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .jn p { margin: 4px 0 0; }
 .jn:last-of-type { border-bottom: 0; }
 .check .paren { font-size: .82em; color: var(--soft); }
+.item .body .memo { display: block; font-size: .78rem; color: var(--soft); margin-top: 2px; }
