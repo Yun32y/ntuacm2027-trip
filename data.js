@@ -164,10 +164,10 @@ window.TRIP = {
       { t: "深夜", cat: "food", name: "Mooyim JimJum 小陶鍋宵夜（有1.2店）", area: "古城北邊", q: "Mooyim JimJum Hotpot Restaurant Chiang Mai", maps: [["一店", "Mooyim JimJum Hotpot Restaurant Chiang Mai"], ["二店", "https://maps.app.goo.gl/SAgeCoA373dzHRVp7"]], note: "在地人愛吃的泰北小火鍋，17:00–03:00。步行約 16 分鐘，建議搭車。" }
     ]},
     { date: "2027-01-13", title: "集合日", stay: "Hi Chiangmai Hotel（含早餐）", wx: "cnx", items: [
-      { t: "上午", cat: "food", name: "睡到飽，或吃 Khao Soi Maesai／So good coffee", area: "古城北邊", q: "Khao Soi Maesai", maps: [["Khao Soi Maesai", "Khao Soi Maesai"], ["So good coffee", "So good coffee & smoothie"]], note: "兩間都在飯店步行約 3 分鐘。Huen Muan Jai 週三休息，今天不要去。" },
+      { t: "上午", cat: "food", name: "睡到飽，或吃 Khao Soi Maesai／So good coffee", area: "里長想要早上 10 點去體驗美甲", q: "Khao Soi Maesai", maps: [["Khao Soi Maesai", "Khao Soi Maesai"], ["So good coffee", "So good coffee & smoothie"], ["美甲 Nails.roomm", "Nails.roomm Chiang Mai"]], note: "兩間都在飯店步行約 3 分鐘。Huen Muan Jai 週三休息，今天不要去。" },
       { t: "中午", cat: "stay", name: "Vina 抵達，寄放行李、會合", note: "Vina 10:25 抵達機場，可以先來飯店會合。" },
       { t: "中午", cat: "food", name: "午餐：Tong Tem Toh 泰北菜／KLĀY cafe", area: "尼曼區", q: "Tong Tem Toh", maps: [["Tong Tem Toh", "Tong Tem Toh"], ["KLĀY cafe", "KLĀY cafe Nimman"]], note: "3 個人剛好：Tong Tem Toh 是泰北菜、可以點幾道分著吃；想吃輕一點就去 KLĀY cafe（Nimman Soi 5）。吃完直接逛尼曼。" },
-      { t: "下午", cat: "shop", name: "自由活動：尼曼逛街", area: "尼曼區", q: "One Nimman", note: "里長工作開會。服飾店、One Nimman、咖啡都在同一區。" },
+      { t: "下午", cat: "shop", name: "自由活動：尼曼逛街", area: "尼曼區", q: "One Nimman", note: "服飾店、One Nimman、咖啡都在同一區。" },
       { t: "16:00", cat: "shop", name: "換匯：Nakhonping／G Exchange／mr.pierre", area: "古城東邊", q: "Nakhonping Exchange Chiang Mai", maps: [["Nakhonping", "Nakhonping Exchange Chiang Mai"], ["G Exchange", "G Exchange Chiang Mai"], ["mr.pierre", "Mr. Pierre Exchange Chiang Mai"]], note: "三間都在塔佩門東邊，可以順路比價。" },
       { t: "17:00", cat: "market", name: "Mae Kha 運河市集逛逛、吃小吃", area: "古城南邊", q: "Mae Kha Canal Chiang Mai", note: "傍晚光線最好。想吃甜的可以加 Roti Pa Dae 奶奶煎餅（常排隊）。" },
       { t: "20:00", cat: "food", name: "回飯店迎接 Alan（再看要吃什麼）", area: "古城北邊／尼曼", only: ["kana", "ella", "vina", "alan"], note: "Alan 18:55 抵達機場。宵夜備案：Tong Tem Toh、Ginger Farm Kitchen、Mont Nomsod 甜點。" },
