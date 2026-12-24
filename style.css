@@ -288,3 +288,4 @@ h2::before { content: ""; position: absolute; left: 0; top: .28em; width: 6px; h
 .jn { padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .jn p { margin: 4px 0 0; }
 .jn:last-of-type { border-bottom: 0; }
+.check .paren { font-size: .82em; color: var(--soft); }

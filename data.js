@@ -121,7 +121,7 @@ window.TRIP = {
     { name: "Hi Chiangmai Hotel", nights: ["2027-01-12", "2027-01-14"], who: ["kana", "ella", "alan", "yitta", "vina", "puc", "13", "luna"],
       note: "Kana、Ella 1/12 入住，其他人 1/13 入住；1/13 那晚含早餐",
       vouchers: [{ key: "hi-0112", label: "1/12–1/13", who: ["kana", "ella"] }, { key: "hi-0113", label: "1/13–1/14" }],
-      inout: "入住 14:00–00:00／退房 12:00 前・入住時要付 500 泰銖現金押金，退房退還", how: "從機場：1 號出口排班休旅車 150 泰銖，或叫 Grab、Bolt，約 15–20 分鐘",
+      inout: "入住 14:00–00:00／退房 12:00 前・入住時要付 500 泰銖現金押金，退房退還", how: "從機場：1 號出口排班休旅車 150 泰銖起，或叫 Grab、Bolt，約 15–20 分鐘",
       addr: "9 Ratchapruk Road, Chang Phueak, Mueang Chiang Mai, Chiang Mai 50300", tel: "+66 53 215 339", q: "Hi Chiangmai Hotel" },
     { name: "The Mist Mountain（ม่านหมอกเหมย）", nights: ["2027-01-14", "2027-01-15"], who: ["kana", "ella", "alan", "yitta", "vina", "puc", "13", "luna"],
       note: "象山二日遊的民宿",
@@ -329,11 +329,12 @@ window.TRIP = {
     ["西南郊", "Layla Yoga Garden", "瑜伽", "Mae Hia，要搭車"],
     ["西南郊", "Khaomao Khaofang", "美食", "黑森林餐廳，在 Hang Dong，要搭車"],
     ["北郊／Mae Rim", "Pongyang Jungle Coaster & Zipline", "體驗", "溜索＋叢林過山車，市區車程約 1 小時"],
+    ["北郊／Mae Rim", "Alpaca Sheep Farm Mon Jam", "景點", "Mon Jam 山上的羊駝綿羊農場，有彩色溜滑梯，要包車", null, "https://maps.app.goo.gl/E9SVZBqgRfJPyV6u8"],
   ],
 
   prep: [
     { when: "", items: ["旅平險／不便險", "確認護照效期還有 6 個月以上", "免簽：台灣護照每次最多 30 天（2026/9/15 起），這趟不用辦簽證", "入境時移民官可能抽查現金：每人準備 2 萬泰銖或等值的台幣、外幣",
-      "台灣換泰銖（少量就好，現金搭車、小費約 1,000 泰銖用，1/13請提早到的團員協助換）", "泰國有小費文化，準備一些 20、100 泰銖小鈔（參考行情按摩約 50–100、飯店行李每件約 20、餐廳沒收服務費可留 20–50，不強制給，給多少可以看服務滿不滿意。）", "網路：eSIM 或 SIM 卡", "下載 Grab、Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
+      "台灣換泰銖（少量就好，約 1,000～2,000 泰銖搭車、小費用，1/13請提早到的團員協助在清邁換大額）", "泰國有小費文化，準備一些 20、100 泰銖小鈔（參考行情按摩約 50–100、飯店行李每件約 20、餐廳沒收服務費可留 20–50，不強制給，給多少可以看服務滿不滿意。）", "網路：eSIM、SIM 卡或漫遊", "下載 Grab或Bolt", "機場接送（視需求，人多可以考慮）參考影片：https://youtu.be/eD_Ww3pnuqI?si=shWiKBW_m1BxzG-i"] },
     { when: "抵達前 3 天內", items: ["填 TDAC 數位入境卡（免費，每個人都要分開填，存好 QR Code）"], tdac: true },
     { when: "回程", items: ["買滿退稅門檻的話，先到機場退稅櫃台辦理再 check in"] }
   ],

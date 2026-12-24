@@ -6,7 +6,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
     get: (k, d) => { try { const v = localStorage.getItem("cm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set: (k, v) => localStorage.setItem("cm." + k, JSON.stringify(v))
+    set: (k, v) => { localStorage.setItem("cm." + k, JSON.stringify(v)); if (store.onSet) store.onSet(k); }
   };
   const WK = ["日", "一", "二", "三", "四", "五", "六"];
   // 行程分類的手繪小圖（和分頁 icon 同一種線條）
@@ -149,7 +149,7 @@
     items = items.filter(it => it.own || visible(it, p) || it.cat === "move");
     if (p.arr.date === day.date) items = items.filter(it => it.own || hm(it.t) >= p.arr.time || (it.only && it.only.includes(p.id)));
     if (!early(p) && p.ret.date === day.date) items = items.filter(it => hm(it.t) <= minus(p.ret.time, 2) || (it.only && it.only.includes(p.id)));
-    if (p.arr.date === day.date) items.unshift({ t: p.arr.time, cat: "move", name: `你抵達清邁機場（${p.arr.flight}）`, note: "入境加上審查約 30 分鐘。出口往左走到底，1 號出口有排班休旅車，公定價 150 泰銖，15 分鐘內到古城或尼曼；也可以叫 Grab 或 Bolt。飯店地址在「更多 → 飯店住宿」。", mine: true });
+    if (p.arr.date === day.date) items.unshift({ t: p.arr.time, cat: "move", name: `你抵達清邁機場（${p.arr.flight}）`, note: "入境加上審查約 30 分鐘。出口往左走到底，1 號出口有排班休旅車，公定價 150 泰銖起，15 分鐘內到古城或尼曼；也可以叫 Grab 或 Bolt。飯店地址在「更多 → 飯店住宿」。", mine: true });
     if (early(p) && lastDay(p) === day.date) items.push({ t: "深夜", cat: "move", name: `你的回程：${md(p.ret.date)} ${p.ret.time} 起飛（${p.ret.flight}）`, note: "起飛前 3 小時到機場。", mine: true });
     if (!early(p) && p.ret.date === day.date) items.push({ t: p.ret.time, cat: "move", name: `你的回程起飛（${p.ret.flight}）`, note: "起飛前 3 小時到機場。", mine: true });
     return items;
@@ -608,6 +608,51 @@
     store.set("acct", applyOp(acct(), op));
     sync();
   }
+  // 個人資料雲端備份：打勾、我不去、筆記、伴手禮（不含照片）等，整包存到後端的 personal 工作表，只回給本人
+  // 新裝置第一次：雲端和手機合併；之後以最後修改的為準
+  const PSYNC = ["done", "hidden", "myItems", "notes", "gifts", "prepDone", "lugDone", "prepExtra", "lugExtra", "myPlaces", "fav"];
+  let pApplying = false, pTimer = null;
+  store.onSet = k => {
+    if (pApplying || !PSYNC.includes(k)) return;
+    localStorage.setItem("cm.pt", JSON.stringify(Date.now())); localStorage.setItem("cm.pdirty", "1");
+    clearTimeout(pTimer); pTimer = setTimeout(pushPersonal, 2000);
+  };
+  function personalPack() { const o = {}; PSYNC.forEach(k => { o[k] = store.get(k, null); }); return JSON.stringify(o); }
+  async function pushPersonal() {
+    const p = person(), code = store.get("code", "");
+    if (!T.api || !code || !p || !store.get("pinit", 0) || !navigator.onLine) return;
+    try {
+      const res = await fetch(T.api, { method: "POST", body: JSON.stringify({ k: code, me: p.id, kind: "personal", data: personalPack(), t: store.get("pt", Date.now()) }) });
+      const j = await res.json();
+      if (j.ok) localStorage.removeItem("cm.pdirty");
+    } catch {}
+  }
+  function applyPersonal(d, merge) {
+    pApplying = true;
+    try {
+      PSYNC.forEach(k => {
+        if (!(k in d) || d[k] == null) return;
+        const mine = store.get(k, null), srv = d[k];
+        if (!merge || mine == null) return store.set(k, srv);
+        if (Array.isArray(srv)) { // 有 id 的照 id 合併，字串照內容合併；手機上的優先
+          const key = x => x && typeof x === "object" ? x.id : x, have = new Set(mine.map(key));
+          store.set(k, [...mine, ...srv.filter(x => !have.has(key(x)))]);
+        } else store.set(k, { ...srv, ...mine });
+      });
+    } finally { pApplying = false; }
+  }
+  function handlePersonal(sp) {
+    let changed = false;
+    if (!store.get("pinit", 0)) {
+      if (sp && sp.data) { try { applyPersonal(JSON.parse(sp.data), true); changed = true; } catch {} }
+      localStorage.setItem("cm.pinit", "1");
+      if (changed || Object.keys(JSON.parse(personalPack())).some(k => store.get(k, null) != null)) { localStorage.setItem("cm.pdirty", "1"); localStorage.setItem("cm.pt", JSON.stringify(Date.now())); }
+    } else if (sp && sp.data && sp.time > store.get("pt", 0)) {
+      try { applyPersonal(JSON.parse(sp.data), false); localStorage.setItem("cm.pt", JSON.stringify(sp.time)); localStorage.removeItem("cm.pdirty"); changed = true; } catch {}
+    }
+    if (store.get("pdirty", 0)) pushPersonal();
+    return changed;
+  }
   async function sync() {
     const p = person(), code = store.get("code", "");
     if (!T.api || !code || !p || syncing || !navigator.onLine) return;
@@ -638,6 +683,7 @@
         store.set("pnr", pn);
         backfillTickets(j.tickets || []);
         store.set("acct", a);
+        if (handlePersonal(j.personal) && !(document.activeElement && document.activeElement.matches("input,textarea"))) { const y = window.scrollY; R[cur](); window.scrollTo(0, y); }
         if (j.superrich) store.set("sr", { ...j.superrich, got: Date.now() });
       }
     } catch { syncErr = "沒有連上網路，記的帳先存在手機，有網路會自動上傳。"; }
@@ -805,6 +851,8 @@
   }
 
   // ---------- 更多 ----------
+  // 清單項目裡（）括起來的說明變成灰咖啡色小字
+  const paren = h => h.replace(/（[^（）<>]*）/g, m => `<small class="paren">${m}</small>`);
   function checklist(id, title, groups, extraKey) {
     const done = store.get(id, {});
     const extra = store.get(extraKey, []);
@@ -814,7 +862,7 @@
     let html = `<h2 id="${id === "prepDone" ? "prep" : "lug"}">${title}</h2><div class="card"><div class="muted">完成 ${cnt}/${keys.length}</div><div class="bar"><i style="width:${keys.length ? cnt / keys.length * 100 : 0}%"></i></div>`;
     const grp = [...groups.map(g => ({ name: g.when || g.g, items: g.items, tdac: g.tdac, note: g.note })), ...(extra.length ? [{ name: "自己加的", items: extra }] : [])];
     html += grp.map(g => (g.name ? `<h4 style="margin:14px 0 2px">${esc(g.name)}${g.tdac && person() ? `<span class="tag me">${md(addDays(person().arr.date, -3))} 起可以填</span>` : ""}</h4>${g.note ? `<div class="muted" style="font-size:.82rem;margin-bottom:2px">（${esc(g.note)}）</div>` : ""}` : "") +
-      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${lnk(t)}</span></label>`; }).join("")).join("");
+      g.items.map(t => { const k = g.name ? g.name + "|" + t : t; return `<label class="check ${done[k] ? "done" : ""}"><input type="checkbox" data-ck="${id}" data-k="${esc(k)}" ${done[k] ? "checked" : ""}><span>${paren(lnk(t))}</span></label>`; }).join("")).join("");
     html += `<div class="addrow"><input id="add-${id}" placeholder="自己加一項"><button class="btn" data-add="${id}" data-extra="${extraKey}">加入</button></div></div>`;
     return html;
   }
@@ -874,7 +922,7 @@
       <button class="btn" id="gAdd" style="width:100%;margin-top:8px">加入</button></div>`;
   }
   function giftThumbs() {
-    document.querySelectorAll("[data-gimg]").forEach(im => fileDb("get", "g-" + im.dataset.gimg).then(f => { if (f) im.src = URL.createObjectURL(f); }, () => {}));
+    document.querySelectorAll("[data-gimg]").forEach(im => fileDb("get", "g-" + im.dataset.gimg).then(f => { if (f) im.src = URL.createObjectURL(f); else im.remove(); }, () => im.remove()));
   }
   // 照片縮到長邊 1000px，避免手機空間被塞滿
   function shrinkPic(file) {
